@@ -41,4 +41,31 @@ eltaybat-guide/
 👩‍💻 Author & Developer
 Eng. Taghreed Hamdy — Founder of CodeCraft Egypt (Web & UI/UX Solutions)
 
-© 2026 All Rights Reserved.
+© 2026 All Rights Reserved.# 🌿 نظام الطيبات للدكتور ضياء العوضي | الدليل التفاعلي الشامل
+
+دليل ويب تفاعلي بسيط وسريع يشرح أساسيات **نظام الطيبات**، ويساعد المستخدمين على معرفة تصنيف الأطعمة والبحث فيها بسهولة من الموبايل أو الكمبيوتر.
+
+🔗 **المعاينة الحية (Live Demo):** [eltaybat-guide.web.app](https://eltaybat-guide.web.app)
+
+---
+
+## ✨ أبرز المميزات
+* **تصنيف واضح للأطعمة:** تقسيم القائمة إلى 3 فئات (مسموح يومياً، مرة واحدة / بشروط محددة، مرفوض تماماً) مع أزرار تنقّل سريعة.
+* **بحث وفلترة فورية:** إمكانية البحث السريع عن أي صنف طعام داخل الدليل.
+* **أقسام متكاملة:** يشمل القواعد الأساسية والصيام، أمثلة للوجبات اليومية، وقسم للتنبيه الطبي والسياق العلمي.
+* **تصميم متجاوب (Mobile-First):** متوافق تماماً مع شاشات الموبايل والكمبيوتر مع دعم كامل للغة العربية (`RTL`) وخط **Cairo**.
+
+---
+
+## 🛠️ التقنيات المستخدمة
+* **HTML5**
+* **Tailwind CSS** (لتصميم واجهة نظيفة وسريعة الاستجابة)
+* **JavaScript** (للبحث التفاعلي والقائمة المتجاوبة)
+* **Lucide Icons** & **Google Fonts (Cairo)**
+* **Firebase Hosting** (للاستضافة والنشر السريع)
+
+---
+## 👩‍💻 Author & Developer
+
+**Eng. Taghreed Hamdy** — Founder of **CodeCraft Egypt**
+[LinkedIn](https://www.linkedin.com/in/taghreed-hamdy-2a02013b9) • [Facebook](https://www.facebook.com/profile.php?id=61596198263613) • [GitHub](https://github.com/ghamdy82-lab)
