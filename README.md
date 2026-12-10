@@ -30,7 +30,7 @@ A comprehensive, mobile-first Arabic (RTL) interactive guide and landing page pr
 
 ## 📂 Project Structure
 
-```text
+text
 eltaybat-guide/
 ├── index.html       # Main interactive guide & landing page
 ├── 404.html         # Custom Firebase Hosting 404 page
@@ -67,6 +67,6 @@ Eng. Taghreed Hamdy — Founder of CodeCraft Egypt (Web & UI/UX Solutions)
 
 ## 👩‍💻 Author & Developer
 
-**Eng. Taghreed Hamdy** — Founder of **CodeCraft Egypt**
+Eng. Taghreed Hamdy** — Founder of **CodeCraft Egypt**
 [LinkedIn](https://www.linkedin.com/in/taghreed-hamdy-2a02013b9) • [Facebook](https://www.facebook.com/profile.php?id=61596198263613) • [GitHub](https://github.com/ghamdy82-lab)
 
