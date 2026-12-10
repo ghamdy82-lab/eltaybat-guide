@@ -22,7 +22,7 @@
 * **Firebase Hosting** (للاستضافة والنشر السريع)
 
 ---
+## 👩‍💻 Author & Developer
 
-## 👩‍💻 المطوّرة
-**Taghreed Hamdy** — UI/UX Designer & Software Developer  
-GitHub: [@ghamdy82-lab](https://github.com/ghamdy82-lab)
+**Eng. Taghreed Hamdy** — Founder of **CodeCraft Egypt**
+[LinkedIn](https://www.linkedin.com/in/taghreed-hamdy-2a02013b9) • [Facebook](https://www.facebook.com/profile.php?id=61596198263613) • [GitHub](https://github.com/ghamdy82-lab)
