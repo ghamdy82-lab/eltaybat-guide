@@ -1,0 +1,27 @@
+{
+  "name": "نظام الطيبات — د. ضياء العوضي | مساعد طيّب",
+  "short_name": "نظام الطيبات",
+  "description": "الدليل التفاعلي الكامل لنظام الطيبات مع المساعد الذكي طيّب (يعمل بدون إنترنت)",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F3",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
