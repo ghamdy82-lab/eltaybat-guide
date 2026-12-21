@@ -26,9 +26,7 @@
 
 ---
 
-## 👩‍💻 Author & Developer
+## 💻 Built By
 
-**Eng. Taghreed Hamdy** — Founder of **Webify Solutions** *(Web Development & UI/UX Design)*
-
-💬 Have a project in mind? Let's build something great together!  
-[WhatsApp](https://wa.me/201080982618) • [Facebook](https://www.facebook.com/profile.php?id=61596198263613) • [LinkedIn](https://www.linkedin.com/in/taghreed-hamdy-2a02013b9) • [Email](mailto:ghamdy82@gmail.com) • [GitHub](https://github.com/ghamdy82-lab)
+**Webify Solutions** *(Web, Apps & UI/UX Solutions)*
+[WhatsApp](https://wa.me/201080982618) • [Facebook](https://www.facebook.com/profile.php?id=61596198263613) • [LinkedIn](https://www.linkedin.com/in/taghreed-hamdy-2a02013b9) • [GitHub](https://github.com/ghamdy82-lab)
