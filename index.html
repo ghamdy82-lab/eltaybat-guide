@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظام الطيبات للدكتور ضياء العوضي | الدليل الشامل</title>
+  <title>نظام الطيبات للدكتور ضياء العوضي | الدليل الشامل ومساعد طيّب</title>
+  <meta name="description" content="الدليل التفاعلي الشامل لنظام الطيبات للدكتور ضياء العوضي: قائمة الأطعمة المسموحة والمشروطة والممنوعة، خطة الـ 4 أسابيع، والمساعد الذكي «طيّب» — يعمل بدون إنترنت." />
+
+  <!-- Open Graph / WhatsApp & Facebook Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
+  <meta property="og:url" content="https://eltaybat-guide.web.app/" />
+  <meta property="og:title" content="نظام الطيبات — الدليل التفاعلي ومساعد طيّب 🌿" />
+  <meta property="og:description" content="تطبيق مجاني يعمل بدون إنترنت لدليل أطعمة نظام الطيبات (مسموح / بشروط / مرفوض) مع المساعد الذكي «طيّب» بالعامية المصرية وخطة التدرّج في 4 أسابيع." />
+  <meta property="og:image" content="https://eltaybat-guide.web.app/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="نظام الطيبات — الدليل التفاعلي ومساعد طيّب 🌿" />
+  <meta name="twitter:description" content="دليل تفاعلي كامل لقوائم وقواعد نظام الطيبات مع المساعد الذكي «طيّب» — يعمل بدون إنترنت." />
+  <meta name="twitter:image" content="https://eltaybat-guide.web.app/hero.jpg" />
+
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#064e3b" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -17,11 +31,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="taybat-i18n.js?v=9"></script>
   <style>
     body {
       font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #FAF8F3;
       color: #1C2520;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -30,8 +48,9 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* استخدام clip بدلاً من hidden للحفاظ على ثبات الهيدر وسلاسة التمرير */
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
       max-width: 100%;
     }
     /* شريط تمرير رفيع وناعم جوه شات طيّب */
@@ -56,107 +75,116 @@
 </head>
 <body class="antialiased selection:bg-emerald-800 selection:text-white">
 
-  <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-40 bg-[#FAF8F3]/95 backdrop-blur border-b border-stone-200/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+  <!-- Fixed Navigation (ثابت دائماً أعلى الشاشة أثناء التصفح) -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-[#FAF8F3]/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#hero" class="flex items-center gap-2 shrink-0">
         <span class="w-9 h-9 rounded-xl bg-emerald-900 text-amber-100 flex items-center justify-center font-bold text-lg shadow-sm">ط</span>
         <div class="leading-tight">
-          <span class="block font-extrabold text-stone-900 text-base sm:text-lg">نظام الطيبات</span>
-          <span class="block text-[11px] text-stone-500 font-medium">د. ضياء العوضي</span>
+          <span class="block font-extrabold text-stone-900 text-sm sm:text-lg" data-i18n="brand_title">نظام الطيبات</span>
+          <span class="block text-[10px] sm:text-[11px] text-stone-500 font-medium" data-i18n="brand_sub">د. ضياء العوضي</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-stone-700">
-        <a href="#rules" class="hover:text-emerald-800 transition-colors">القواعد والصيام</a>
-        <a href="#foods-guide" class="hover:text-emerald-800 transition-colors">دليل الأطعمة</a>
-        <a href="#meals" class="hover:text-emerald-800 transition-colors">أمثلة وجبات</a>
-        <a href="#disclaimer" class="hover:text-emerald-800 transition-colors">تنبيه طبي</a>
+      <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-semibold text-stone-700">
+        <a href="#rules" class="hover:text-emerald-800 transition-colors" data-i18n="nav_rules">القواعد والصيام</a>
+        <a href="#foods-guide" class="hover:text-emerald-800 transition-colors" data-i18n="nav_foods">دليل الأطعمة</a>
+        <a href="#meals" class="hover:text-emerald-800 transition-colors" data-i18n="nav_meals">أمثلة وجبات</a>
+        <a href="#disclaimer" class="hover:text-emerald-800 transition-colors" data-i18n="nav_disclaimer">تنبيه طبي</a>
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Language Switcher (EN / عربي) -->
+        <button id="lang-toggle-btn" type="button" aria-label="تغيير اللغة / Switch language" title="Switch to English" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-white text-stone-800 border border-stone-300 text-xs font-extrabold hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-900 transition-colors shadow-sm cursor-pointer">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-800"></i>
+          <span data-i18n="lang_btn">EN</span>
+        </button>
+
         <button id="share-app-btn" type="button" data-share-app aria-label="مشاركة التطبيق" title="مشاركة التطبيق مع حبايبك" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs sm:text-sm font-bold hover:bg-emerald-100 transition-colors shadow-sm cursor-pointer">
           <i data-lucide="share-2" class="w-4 h-4 text-emerald-800"></i>
-          <span>مشاركة</span>
+          <span class="hidden sm:inline" data-i18n="btn_share">مشاركة</span>
         </button>
+
         <button id="pwa-install-btn" type="button" class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-amber-100 text-emerald-950 border border-amber-300 text-xs sm:text-sm font-extrabold hover:bg-amber-200 transition-colors shadow-sm cursor-pointer">
           <i data-lucide="download" class="w-4 h-4 text-emerald-900"></i>
-          <span class="hidden xs:inline sm:inline">تثبيت التطبيق</span>
-          <span class="xs:hidden sm:hidden">تثبيت</span>
+          <span class="hidden sm:inline" data-i18n="btn_install_full">تثبيت التطبيق</span>
+          <span class="sm:hidden" data-i18n="btn_install_short">تثبيت</span>
         </button>
-        <a href="#foods-guide" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-900 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors shadow-sm">
+
+        <a href="#foods-guide" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-900 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors shadow-sm">
           <i data-lucide="search" class="w-4 h-4"></i>
-          <span>ابحثي في القائمة</span>
+          <span data-i18n="btn_search_cta">ابحث في القائمة</span>
         </a>
-        <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" class="md:hidden p-2 rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-100">
+
+        <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" class="md:hidden p-2 rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-100 cursor-pointer">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Dropdown Nav -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-[#FAF8F3] px-4 py-3 space-y-2 text-sm font-semibold">
-      <a href="#rules" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-stone-100 text-stone-800">القواعد والصيام</a>
-      <a href="#foods-guide" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-stone-100 text-stone-800">دليل الأطعمة (مسموح / بشروط / مرفوض)</a>
-      <a href="#meals" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-stone-100 text-stone-800">أمثلة وجبات يومية</a>
-      <a href="#disclaimer" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-stone-100 text-stone-800">التنبيه الطبي والسياق العلمي</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-[#FAF8F3] px-4 py-3 space-y-2 text-sm font-semibold shadow-lg">
+      <a href="#rules" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-stone-100 text-stone-800" data-i18n="nav_rules">القواعد والصيام</a>
+      <a href="#foods-guide" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-stone-100 text-stone-800" data-i18n="mob_foods">دليل الأطعمة (مسموح / بشروط / مرفوض)</a>
+      <a href="#meals" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-stone-100 text-stone-800" data-i18n="mob_meals">أمثلة وجبات يومية</a>
+      <a href="#disclaimer" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-stone-100 text-stone-800" data-i18n="mob_disclaimer">التنبيه الطبي والسياق العلمي</a>
       <button type="button" data-share-app class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 font-bold text-sm hover:bg-emerald-100 transition-colors cursor-pointer">
         <i data-lucide="share-2" class="w-4 h-4"></i>
-        <span>مشاركة التطبيق مع حبايبك 🌿</span>
+        <span data-i18n="mob_share">شارك التطبيق مع حبايبك 🌿</span>
       </button>
       <button id="pwa-install-btn-mobile" type="button" class="hidden w-full items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-900 text-amber-200 font-bold text-sm hover:bg-emerald-800 transition-colors cursor-pointer">
         <i data-lucide="download" class="w-4 h-4"></i>
-        <span>تثبيت تطبيق نظام الطيبات على جهازك</span>
+        <span data-i18n="mob_install">تثبيت تطبيق نظام الطيبات على جهازك</span>
       </button>
     </div>
   </header>
 
-  <main>
+  <main class="pt-16">
     <!-- Hero Section -->
-    <section id="hero" class="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16">
+    <section id="hero" class="scroll-mt-20 relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="grid lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-5">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/10 text-emerald-900 text-xs sm:text-sm font-bold">
               <i data-lucide="leaf" class="w-4 h-4"></i>
-              <span>الدليل التفاعلي الكامل لنظام الطيبات</span>
+              <span data-i18n="hero_badge">الدليل التفاعلي الكامل لنظام الطيبات</span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 leading-tight">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-stone-900 leading-tight" data-i18n-html="hero_h1">
               كل ما يخص <span class="text-emerald-800">نظام الطيبات</span> للدكتور ضياء العوضي
             </h1>
 
-            <p class="text-base sm:text-lg text-stone-600 leading-relaxed">
-              يقوم النظام على فكرة إراحة الجهاز الهضمي والاعتماد على أطعمة يصفها بـ«سهلة الهضم»، مع تقسيم الطعام بوضوح إلى ثلاث فئات: <strong>مسموح يومياً</strong>، <strong>حاجات بتتاخد مرة واحدة أو بشروط محددة</strong>، و<strong>ممنوعات مرفوضة تماماً</strong>.
+            <p class="text-base sm:text-lg text-stone-600 leading-relaxed" data-i18n-html="hero_desc">
+              يقوم النظام على فكرة إراحة الجهاز الهضمي والاعتماد على أطعمة يصفها بـ«سهلة الهضم»، مع تقسيم الطعام بوضوح إلى ثلاث فئات: <strong>مسموح يومياً</strong>، <strong>أصناف بتتاخد بشروط أو على فترات</strong>، و<strong>ممنوعات مرفوضة تماماً</strong>.
             </p>
 
             <!-- Quick 3-Tier Jump Cards -->
             <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2">
-              <button type="button" data-jump-status="allowed" class="jump-status-btn text-right p-3 sm:p-4 rounded-2xl bg-emerald-50 border border-emerald-200 hover:border-emerald-400 transition-all group">
+              <button type="button" data-jump-status="allowed" class="jump-status-btn text-start p-3 sm:p-4 rounded-2xl bg-emerald-50 border border-emerald-200 hover:border-emerald-400 transition-all group cursor-pointer">
                 <div class="flex items-center justify-between mb-1">
                   <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
                   <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 group-hover:scale-110 transition-transform"></i>
                 </div>
                 <div id="hero-count-allowed" class="text-xl sm:text-2xl font-extrabold text-emerald-950">0</div>
-                <div class="text-xs sm:text-sm font-bold text-emerald-800">مسموح</div>
+                <div class="text-xs sm:text-sm font-bold text-emerald-800" data-i18n="tier_allowed">مسموح يومياً</div>
               </button>
 
-              <button type="button" data-jump-status="conditional" class="jump-status-btn text-right p-3 sm:p-4 rounded-2xl bg-amber-50 border border-amber-200 hover:border-amber-400 transition-all group">
+              <button type="button" data-jump-status="conditional" class="jump-status-btn text-start p-3 sm:p-4 rounded-2xl bg-amber-50 border border-amber-200 hover:border-amber-400 transition-all group cursor-pointer">
                 <div class="flex items-center justify-between mb-1">
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
                   <i data-lucide="clock" class="w-4 h-4 text-amber-700 group-hover:scale-110 transition-transform"></i>
                 </div>
                 <div id="hero-count-conditional" class="text-xl sm:text-2xl font-extrabold text-amber-950">0</div>
-                <div class="text-xs sm:text-sm font-bold text-amber-800">مرة بس / بشروط</div>
+                <div class="text-xs sm:text-sm font-bold text-amber-800" data-i18n="tier_conditional">بشروط / فترات</div>
               </button>
 
-              <button type="button" data-jump-status="prohibited" class="jump-status-btn text-right p-3 sm:p-4 rounded-2xl bg-rose-50 border border-rose-200 hover:border-rose-400 transition-all group">
+              <button type="button" data-jump-status="prohibited" class="jump-status-btn text-start p-3 sm:p-4 rounded-2xl bg-rose-50 border border-rose-200 hover:border-rose-400 transition-all group cursor-pointer">
                 <div class="flex items-center justify-between mb-1">
                   <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
                   <i data-lucide="x-circle" class="w-4 h-4 text-rose-700 group-hover:scale-110 transition-transform"></i>
                 </div>
                 <div id="hero-count-prohibited" class="text-xl sm:text-2xl font-extrabold text-rose-950">0</div>
-                <div class="text-xs sm:text-sm font-bold text-rose-800">مرفوض</div>
+                <div class="text-xs sm:text-sm font-bold text-rose-800" data-i18n="tier_prohibited">مرفوض</div>
               </button>
             </div>
           </div>
@@ -164,17 +192,17 @@
           <div class="lg:col-span-6">
             <div class="relative rounded-3xl overflow-hidden shadow-xl border border-stone-200 bg-stone-100">
               <img
-                src="hero.jpg"                
+                src="hero.jpg"
                 alt="أطعمة طبيعية من أساسيات نظام الطيبات مثل زيت الزيتون والأرز والتمر والزبدة والتين"
                 class="w-full h-auto object-cover max-w-full"
               />
               <div class="absolute bottom-3 right-3 left-3 sm:bottom-4 sm:right-4 sm:left-4 bg-stone-950/75 backdrop-blur-md text-white px-4 py-3 rounded-2xl flex items-center justify-between gap-3">
                 <div class="text-xs sm:text-sm leading-snug">
-                  <span class="font-bold text-amber-300 block">القاعدة الذهبية في النظام:</span>
-                  <span>الأكل عند الجوع الحقيقي فقط، والتوقف قبل الشبع بخطوة.</span>
+                  <span class="font-bold text-amber-300 block" data-i18n="hero_overlay_title">القاعدة الذهبية في النظام:</span>
+                  <span data-i18n="hero_overlay_text">الأكل عند الجوع الحقيقي فقط، والتوقف قبل الشبع بخطوة.</span>
                 </div>
-                <a href="#foods-guide" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 text-stone-950 text-xs font-extrabold hover:bg-amber-300 transition-colors">
-                  استعرضي الجدول
+                <a href="#foods-guide" class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-400 text-stone-950 text-xs font-extrabold hover:bg-amber-300 transition-colors" data-i18n="hero_overlay_btn">
+                  استعرض الجدول
                 </a>
               </div>
             </div>
@@ -184,12 +212,12 @@
     </section>
 
     <!-- Core Rules & Fasting -->
-    <section id="rules" class="py-12 bg-white border-y border-stone-200/80">
+    <section id="rules" class="scroll-mt-20 py-12 bg-white border-y border-stone-200/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="max-w-2xl mb-8">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">أسلوب التطبيق اليومي</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">القواعد الأساسية ومواعيد الصيام</h2>
-          <p class="text-sm sm:text-base text-stone-600 mt-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800" data-i18n="rules_kicker">أسلوب التطبيق اليومي</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1" data-i18n="rules_h2">القواعد الأساسية ومواعيد الصيام</h2>
+          <p class="text-sm sm:text-base text-stone-600 mt-2" data-i18n="rules_sub">
             لا يعتمد النظام على حساب السعرات الحرارية أو مواعيد ثابتة للوجبات، بل يركز على توقيت الأكل وحالة الجهاز الهضمي:
           </p>
         </div>
@@ -199,8 +227,8 @@
             <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-3">
               <i data-lucide="utensils" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-bold text-stone-900 text-base mb-1.5">١. الأكل عند الجوع الحقيقي</h3>
-            <p class="text-sm text-stone-600 leading-relaxed">
+            <h3 class="font-bold text-stone-900 text-base mb-1.5" data-i18n="rule1_t">١. الأكل عند الجوع الحقيقي</h3>
+            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="rule1_p">
               لا تأكل إلا عند الشعور بالجوع الفعلي، وليس بدافع العادة أو الملل أو مواعيد الوجبات التقليدية.
             </p>
           </div>
@@ -209,9 +237,9 @@
             <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-3">
               <i data-lucide="hand" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-bold text-stone-900 text-base mb-1.5">٢. التوقف قبل الشبع</h3>
-            <p class="text-sm text-stone-600 leading-relaxed">
-              حدّدي الكمية في طبقك مسبقاً بحيث تنتهين منها قبل الوصول لمرحلة الامتلاء والشبع الكامل.
+            <h3 class="font-bold text-stone-900 text-base mb-1.5" data-i18n="rule2_t">٢. التوقف قبل الشبع (قاعدة 80%)</h3>
+            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="rule2_p">
+              حدّد الكمية في طبقك مسبقاً بحيث تنتهي منها قبل الوصول لمرحلة الامتلاء والشبع الكامل.
             </p>
           </div>
 
@@ -219,9 +247,9 @@
             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-3">
               <i data-lucide="moon" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-bold text-stone-900 text-base mb-1.5">٣. الصيام الأسبوعي والشهري</h3>
-            <p class="text-sm text-stone-600 leading-relaxed">
-              صيام يومي <strong>الاثنين والخميس</strong> من كل أسبوع، بالإضافة إلى <strong>الأيام البيض (13 و14 و15)</strong> من كل شهر هجري، أو الصيام المتقطع.
+            <h3 class="font-bold text-stone-900 text-base mb-1.5" data-i18n="rule3_t">٣. الصيام الأسبوعي والشهري</h3>
+            <p class="text-sm text-stone-600 leading-relaxed" data-i18n-html="rule3_p">
+              صيام يومي <strong>الاثنين والخميس</strong> من كل أسبوع، و<strong>الأيام البيض (13 و14 و15)</strong> هجرياً — بشرط القدرة الصحية ومراجعة الطبيب لأصحاب الأمراض المزمنة.
             </p>
           </div>
 
@@ -229,9 +257,9 @@
             <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-3">
               <i data-lucide="droplets" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-bold text-stone-900 text-base mb-1.5">٤. خل القصب الطبيعي يومياً</h3>
-            <p class="text-sm text-stone-600 leading-relaxed">
-              ملعقة من خل القصب الطبيعي تُضاف على شوربة العظم/الكوارع، أو على الأرز، أو مع زيت الزيتون والزعتر، أو في كوب ماء بعد الأكل.
+            <h3 class="font-bold text-stone-900 text-base mb-1.5" data-i18n="rule4_t">٤. خل القصب الطبيعي يومياً</h3>
+            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="rule4_p">
+              ملعقة من خل القصب الطبيعي على شوربة العظم/الكوارع أو الأرز أو مع زيت الزيتون والزعتر أو في كوب ماء بعد الأكل (ويُتجنب لمرضى القرحة وارتجاع المريء).
             </p>
           </div>
 
@@ -239,9 +267,9 @@
             <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-3">
               <i data-lucide="footprints" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-bold text-stone-900 text-base mb-1.5">٥. الماء الدافئ والحركة</h3>
-            <p class="text-sm text-stone-600 leading-relaxed">
-              شرب ماء دافئ صباحاً على الريق، وشرب الماء عند العطش فقط دون إفراط، مع ممارسة حركة خفيفة يومياً كالمشي.
+            <h3 class="font-bold text-stone-900 text-base mb-1.5" data-i18n="rule5_t">٥. الماء عند العطش والحركة</h3>
+            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="rule5_p">
+              شرب ماء دافئ صباحاً إن رغبت، وشرب الماء عند العطش فقط دون إجبار (مع مراعاة توصية الطبيب لمرضى الكلى)، مع ممارسة حركة خفيفة كالمشي يومياً.
             </p>
           </div>
 
@@ -249,9 +277,9 @@
             <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-3">
               <i data-lucide="layers" class="w-5 h-5"></i>
             </div>
-            <h3 class="font-bold text-stone-900 text-base mb-1.5">٦. عدم خلط أصناف كثيرة</h3>
-            <p class="text-sm text-stone-600 leading-relaxed">
-              الاعتماد على وجبات بسيطة غير معقدة (مثل أرز + شوربة)، وتقليل التوابل والبهارات قدر الإمكان.
+            <h3 class="font-bold text-stone-900 text-base mb-1.5" data-i18n="rule6_t">٦. تبسيط الوجبة (2–3 أصناف)</h3>
+            <p class="text-sm text-stone-600 leading-relaxed" data-i18n="rule6_p">
+              الاعتماد على وجبات بسيطة غير معقدة (مثل أرز + شوربة)، وتجنب البصل والثوم والبهارات الحارة في الطبخ.
             </p>
           </div>
         </div>
@@ -259,25 +287,26 @@
     </section>
 
     <!-- Interactive Foods Classification Guide -->
-    <section id="foods-guide" class="py-12 sm:py-16">
+    <section id="foods-guide" class="scroll-mt-20 py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">التقسيم الثلاثي الكامل</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">دليل الأطعمة: مسموح · مرة بس أو بشروط · مرفوض</h2>
-            <p class="text-sm text-stone-600 mt-1">ابحثي باسم أي أكلة أو اختاري التصنيف لمعرفة حكمها وتكرارها المسموح في النظام.</p>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800" data-i18n="foods_kicker">التقسيم الثلاثي الموحّد</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1" data-i18n="foods_h2">دليل الأطعمة: مسموح يومياً · بشروط وفترات · مرفوض</h2>
+            <p class="text-sm text-stone-600 mt-1" data-i18n="foods_sub">ابحث باسم أي أكلة أو اختار التصنيف لمعرفة حكمها وتكرارها المسموح في النظام.</p>
           </div>
 
           <!-- Search Input -->
           <div class="relative w-full md:w-80">
-            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input
               id="food-search"
               type="text"
-              placeholder="ابحثي عن: أرز، لحمة، فراخ، توست، شاي..."
-              class="w-full pr-10 pl-9 py-2.5 rounded-xl bg-white border border-stone-300 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 shadow-sm"
+              data-i18n-placeholder="search_placeholder"
+              placeholder="ابحث عن: أرز، لحمة، فراخ، توست، شاي..."
+              class="w-full ps-10 pe-9 py-2.5 rounded-xl bg-white border border-stone-300 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 shadow-sm"
             />
-            <button id="clear-search-btn" type="button" aria-label="مسح البحث" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700">
+            <button id="clear-search-btn" type="button" aria-label="مسح البحث" class="hidden absolute end-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
@@ -285,30 +314,30 @@
 
         <!-- Status Filter Tabs -->
         <div class="flex flex-wrap gap-2 mb-4" role="tablist" aria-label="تصفية حسب الحالة">
-          <button type="button" data-status="all" class="status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all bg-stone-900 text-white border-stone-900">
-            الكل (<span class="tab-count">0</span>)
+          <button type="button" data-status="all" class="status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all bg-stone-900 text-white border-stone-900 cursor-pointer">
+            <span data-i18n="tab_all">الكل</span> (<span class="tab-count">0</span>)
           </button>
-          <button type="button" data-status="allowed" class="status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all bg-white text-emerald-900 border-emerald-200 hover:bg-emerald-50">
-            ✅ مسموح (<span class="tab-count">0</span>)
+          <button type="button" data-status="allowed" class="status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all bg-white text-emerald-900 border-emerald-200 hover:bg-emerald-50 cursor-pointer">
+            <span data-i18n="tab_allowed">✅ مسموح يومياً</span> (<span class="tab-count">0</span>)
           </button>
-          <button type="button" data-status="conditional" class="status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all bg-white text-amber-900 border-amber-200 hover:bg-amber-50">
-            ⚠️ مرة بس / بشروط (<span class="tab-count">0</span>)
+          <button type="button" data-status="conditional" class="status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all bg-white text-amber-900 border-amber-200 hover:bg-amber-50 cursor-pointer">
+            <span data-i18n="tab_conditional">⚠️ بشروط / فترات</span> (<span class="tab-count">0</span>)
           </button>
-          <button type="button" data-status="prohibited" class="status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all bg-white text-rose-900 border-rose-200 hover:bg-rose-50">
-            ❌ مرفوض (<span class="tab-count">0</span>)
+          <button type="button" data-status="prohibited" class="status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all bg-white text-rose-900 border-rose-200 hover:bg-rose-50 cursor-pointer">
+            <span data-i18n="tab_prohibited">❌ مرفوض</span> (<span class="tab-count">0</span>)
           </button>
         </div>
 
         <!-- Category Pills -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6">
-          <button type="button" data-category="all" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-emerald-900 text-white border-emerald-900">جميع الفئات</button>
-          <button type="button" data-category="grains" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100">الحبوب والنشويات</button>
-          <button type="button" data-category="fats_dairy" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100">الدهون والألبان والأجبان</button>
-          <button type="button" data-category="protein" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100">اللحوم والطيور والأسماك</button>
-          <button type="button" data-category="fruits" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100">الفواكه والعصائر</button>
-          <button type="button" data-category="veg" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100">الخضروات والبقوليات</button>
-          <button type="button" data-category="sweets" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100">الحلويات والمكسرات</button>
-          <button type="button" data-category="drinks" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100">المشروبات والإضافات</button>
+          <button type="button" data-category="all" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-emerald-900 text-white border-emerald-900 cursor-pointer" data-i18n="cat_all">جميع الفئات</button>
+          <button type="button" data-category="grains" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100 cursor-pointer" data-i18n="cat_grains">الحبوب والنشويات</button>
+          <button type="button" data-category="fats_dairy" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100 cursor-pointer" data-i18n="cat_fats_dairy">الدهون والألبان والأجبان</button>
+          <button type="button" data-category="protein" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100 cursor-pointer" data-i18n="cat_protein">اللحوم والطيور والأسماك</button>
+          <button type="button" data-category="fruits" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100 cursor-pointer" data-i18n="cat_fruits">الفواكه والعصائر</button>
+          <button type="button" data-category="veg" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100 cursor-pointer" data-i18n="cat_veg">الخضروات والبقوليات</button>
+          <button type="button" data-category="sweets" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100 cursor-pointer" data-i18n="cat_sweets">الحلويات والمكسرات</button>
+          <button type="button" data-category="drinks" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors bg-white text-stone-700 border-stone-200 hover:bg-stone-100 cursor-pointer" data-i18n="cat_drinks">المشروبات والإضافات</button>
         </div>
 
         <!-- Food Cards Grid -->
@@ -319,9 +348,9 @@
           <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-500 flex items-center justify-center mx-auto mb-3">
             <i data-lucide="search-x" class="w-6 h-6"></i>
           </div>
-          <h3 class="font-bold text-stone-900 text-base mb-1">لا توجد نتائج مطابقة</h3>
-          <p class="text-sm text-stone-500 mb-4">جرّبي البحث بكلمة أخرى أو إعادة ضبط الفلاتر لعرض كل الأصناف.</p>
-          <button id="reset-filters-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-sm font-bold hover:bg-emerald-800 transition-colors">
+          <h3 class="font-bold text-stone-900 text-base mb-1" data-i18n="empty_h3">لا توجد نتائج مطابقة</h3>
+          <p class="text-sm text-stone-500 mb-4" data-i18n="empty_p">جرّب البحث بكلمة أخرى أو اسأل المساعد الذكي «طيّب» أسفل الشاشة.</p>
+          <button id="reset-filters-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-900 text-white text-sm font-bold hover:bg-emerald-800 transition-colors cursor-pointer" data-i18n="empty_btn">
             عرض جميع الأطعمة
           </button>
         </div>
@@ -336,61 +365,61 @@
             <i data-lucide="calendar-clock" class="w-5 h-5"></i>
           </div>
           <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950">ملخص سريع: الحاجات اللي بتتاخد مرة بس أو على فترات متباعدة</h2>
-            <p class="text-sm text-amber-900/80 mt-1">هذه الأصناف ليست مفتوحة يومياً في نظام الطيبات، ولها عدد مرات محدد أو طريقة تحضير شرطية:</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-amber-950" data-i18n="cond_h2">ملخص سريع: الحاجات اللي بتتاخد بشروط أو على فترات متباعدة</h2>
+            <p class="text-sm text-amber-900/80 mt-1" data-i18n="cond_sub">هذه الأصناف ليست مفتوحة يومياً في نظام الطيبات، ولها عدد مرات محدد أو طريقة تحضير شرطية:</p>
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
           <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm">
-            <div class="font-extrabold text-amber-900 mb-1">🥩 اللحم البقري / الجاموسي</div>
-            <p class="text-stone-600 text-xs leading-relaxed"><strong>مرة واحدة في الأسبوع فقط</strong> — يُفضّل الموزة أو السن، وتُسلق جيداً جداً (Well-done) ثم تُحمّر.</p>
+            <div class="font-extrabold text-amber-900 mb-1" data-i18n="cond1_t">🥩 اللحم البقري / الجاموسي</div>
+            <p class="text-stone-600 text-xs leading-relaxed" data-i18n-html="cond1_p"><strong>مرة واحدة في الأسبوع فقط</strong> — يُفضّل الموزة أو السن، وتُسلق جيداً جداً (Well-done) ثم تُحمّر.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm">
-            <div class="font-extrabold text-amber-900 mb-1">🍖 الضأن والجملي</div>
-            <p class="text-stone-600 text-xs leading-relaxed"><strong>مرتين أسبوعياً</strong> بحد أقصى، وبكميات غير مبالغ فيها في الوجبة.</p>
+            <div class="font-extrabold text-amber-900 mb-1" data-i18n="cond2_t">🍖 الضاني والجملي</div>
+            <p class="text-stone-600 text-xs leading-relaxed" data-i18n-html="cond2_p"><strong>مرتين أسبوعياً</strong> بحد أقصى، وبكميات معتدلة في الوجبة.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm">
-            <div class="font-extrabold text-amber-900 mb-1">🍗 قاعدة البروتين العامة</div>
-            <p class="text-stone-600 text-xs leading-relaxed">البروتين (لحم / حمام / سمك بحري) يؤكل <strong>يوم ويوم</strong> بحد أقصى 3 مرات أسبوعياً (و4 أيام بدون بروتين).</p>
+            <div class="font-extrabold text-amber-900 mb-1" data-i18n="cond3_t">🍗 قاعدة البروتين (يوم آه ويوم لأ)</div>
+            <p class="text-stone-600 text-xs leading-relaxed" data-i18n-html="cond3_p">البروتين الحيواني (لحم / سمك بحري / حمام / سمان / كبدة) يؤكل <strong>يوم ويوم</strong> بحد أقصى 3 مرات أسبوعياً و4 أيام راحة.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm">
-            <div class="font-extrabold text-amber-900 mb-1">🫑 المحاشي</div>
-            <p class="text-stone-600 text-xs leading-relaxed">مسموحة <strong>مرة واحدة كل 3 أسابيع أو شهر</strong> بدون تكرار (أو تقشير ورق الكرنب).</p>
+            <div class="font-extrabold text-amber-900 mb-1" data-i18n="cond4_t">🫑 المحاشي</div>
+            <p class="text-stone-600 text-xs leading-relaxed" data-i18n-html="cond4_p">مسموحة <strong>مرة واحدة كل 3–4 أسابيع</strong> بدون بصل وثوم وخضرة ورقية (ومع تقشير ورق الكرنب).</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm">
-            <div class="font-extrabold text-amber-900 mb-1">🍵 الشاي الأخضر</div>
-            <p class="text-stone-600 text-xs leading-relaxed">مسموح <strong>مرة في الأسبوع أو الأسبوعين أو الشهر</strong> (عكس الشاي الأسود الممنوع تماماً).</p>
+            <div class="font-extrabold text-amber-900 mb-1" data-i18n="cond5_t">🍵 الشاي الأخضر</div>
+            <p class="text-stone-600 text-xs leading-relaxed" data-i18n-html="cond5_p">مسموح <strong>مرة كل أسبوع أو أسبوعين</strong> (عكس الشاي الأسود الممنوع تماماً).</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm">
-            <div class="font-extrabold text-amber-900 mb-1">🥜 المكسرات الناعمة</div>
-            <p class="text-stone-600 text-xs leading-relaxed">كاجو، فستق، عين جمل: <strong>مرة كل أسبوعين أو ثلاثة</strong> أو في المناسبات، وتُؤكل مطحونة أو ممضوغة جيداً.</p>
+            <div class="font-extrabold text-amber-900 mb-1" data-i18n="cond6_t">🥜 المكسرات الناعمة</div>
+            <p class="text-stone-600 text-xs leading-relaxed" data-i18n-html="cond6_p">عين جمل، كاجو، فستق، صنوبر: <strong>مرة كل أسبوعين أو ثلاثة</strong> مطحونة أو ممضوغة جيداً جداً.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm">
-            <div class="font-extrabold text-amber-900 mb-1">🌾 الفريك والبرغل والذرة</div>
-            <p class="text-stone-600 text-xs leading-relaxed">تُؤكل <strong>على فترات متباعدة</strong> وليس باستمرار، مع مضغ الذرة جيداً قبل البلع.</p>
+            <div class="font-extrabold text-amber-900 mb-1" data-i18n="cond7_t">🌾 الفريك والبرغل والذرة</div>
+            <p class="text-stone-600 text-xs leading-relaxed" data-i18n-html="cond7_p">تُؤكل <strong>على فترات متباعدة</strong> وليس باستمرار، مع مضغ الذرة والفشار جيداً.</p>
           </div>
           <div class="p-4 rounded-2xl bg-white border border-amber-200 shadow-sm">
-            <div class="font-extrabold text-amber-900 mb-1">🥭 فواكه بشروط تحضير</div>
-            <p class="text-stone-600 text-xs leading-relaxed">التفاح والكمثرى <strong>مقشّرين</strong>، الجوافة <strong>بدون بذر</strong>، المانجو والرمان <strong>عصير مصفّى فقط</strong>.</p>
+            <div class="font-extrabold text-amber-900 mb-1" data-i18n="cond8_t">🥭 فواكه بشروط تحضير</div>
+            <p class="text-stone-600 text-xs leading-relaxed" data-i18n-html="cond8_p">التفاح والكمثرى <strong>مقشّرين</strong>، الجوافة <strong>بدون بذر</strong>، الرمان والتين الشوكي <strong>عصير مصفّى</strong>، والمانجو عصيراً أفضل.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Practical Meal Ideas -->
-    <section id="meals" class="py-12 sm:py-16 bg-white">
+    <section id="meals" class="scroll-mt-20 py-12 sm:py-16 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="max-w-2xl mb-6">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">تطبيق عملي</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">أفكار وجبات من المسموحات</h2>
-          <p class="text-sm text-stone-600 mt-1">أمثلة لوجبات بسيطة متوافقة مع قوائم النظام (تُؤكل عند الجوع الحقيقي فقط):</p>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800" data-i18n="meals_kicker">تطبيق عملي</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1" data-i18n="meals_h2">أفكار وجبات من المسموحات</h2>
+          <p class="text-sm text-stone-600 mt-1" data-i18n="meals_sub">أمثلة لوجبات بسيطة (2–3 أصناف) متوافقة مع قوائم النظام، تُؤكل عند الجوع الحقيقي فقط:</p>
         </div>
 
         <div class="flex flex-wrap gap-2 mb-6">
-          <button type="button" data-meal-tab="breakfast" class="meal-tab px-4 py-2 rounded-xl text-sm font-bold bg-emerald-900 text-white transition-colors">وجبة أولى (صباحاً / عند الجوع)</button>
-          <button type="button" data-meal-tab="lunch" class="meal-tab px-4 py-2 rounded-xl text-sm font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors">وجبة رئيسية</button>
-          <button type="button" data-meal-tab="snacks" class="meal-tab px-4 py-2 rounded-xl text-sm font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors">تحلية ومشروبات</button>
+          <button type="button" data-meal-tab="breakfast" class="meal-tab px-4 py-2 rounded-xl text-sm font-bold bg-emerald-900 text-white transition-colors cursor-pointer" data-i18n="meal_tab_breakfast">وجبة أولى (فطار / عشاء)</button>
+          <button type="button" data-meal-tab="lunch" class="meal-tab px-4 py-2 rounded-xl text-sm font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors cursor-pointer" data-i18n="meal_tab_lunch">وجبة رئيسية (يوم آه / يوم لأ)</button>
+          <button type="button" data-meal-tab="snacks" class="meal-tab px-4 py-2 rounded-xl text-sm font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition-colors cursor-pointer" data-i18n="meal_tab_snacks">تحلية ومشروبات</button>
         </div>
 
         <div id="meals-content" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -398,7 +427,7 @@
     </section>
 
     <!-- Medical Disclaimer & Scientific Context -->
-    <section id="disclaimer" class="py-12 bg-stone-900 text-stone-200">
+    <section id="disclaimer" class="scroll-mt-20 py-12 bg-stone-900 text-stone-200">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="rounded-3xl bg-stone-800/80 border border-stone-700 p-6 sm:p-8">
           <div class="flex items-start gap-3.5">
@@ -406,18 +435,18 @@
               <i data-lucide="shield-alert" class="w-6 h-6"></i>
             </div>
             <div class="space-y-3">
-              <h2 class="text-lg sm:text-xl font-extrabold text-white">تنبيه طبي مهم وسياق علمي</h2>
-              <p class="text-sm text-stone-300 leading-relaxed">
-                تعرض هذه الصفحة ملخصاً تثقيفياً لقواعد وقوائم <strong>نظام الطيبات</strong> كما طُرحت في محاضرات وأرشيف الدكتور الراحل ضياء العوضي. هذا المحتوى للتوضيح والمعرفة وليس وصفة طبية أو توصية علاجية.
+              <h2 class="text-lg sm:text-xl font-extrabold text-white" data-i18n="disc_h2">تنبيه طبي مهم وسياق علمي</h2>
+              <p class="text-sm text-stone-300 leading-relaxed" data-i18n-html="disc_p">
+                تعرض هذه الصفحة ملخصاً تثقيفياً لقواعد وقوائم <strong>نظام الطيبات</strong> كما طُرحت في محاضرات وأرشيف الدكتور الراحل ضياء العوضي. هذا المحتوى للتوضيح والمعرفة العامة فقط وليس وصفة طبية أو توصية علاجية.
               </p>
               <div class="grid sm:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm text-stone-300">
                 <div class="p-3.5 rounded-2xl bg-stone-900/60 border border-stone-700/80">
-                  <strong class="text-rose-300 block mb-1">تحذير بخصوص الأدوية:</strong>
-                  تؤكد نقابة الأطباء والمؤسسات الطبية على خطورة إيقاف أي دواء موصوف (مثل أدوية السكري أو الضغط أو الكوليسترول أو الاكتئاب) دون إشراف مباشر من الطبيب المعالج.
+                  <strong class="text-rose-300 block mb-1" data-i18n="disc_box1_t">تحذير صارم بخصوص الأدوية:</strong>
+                  <span data-i18n="disc_box1_p">تؤكد نقابة الأطباء والمؤسسات الطبية على خطورة إيقاف أي دواء موصوف (مثل أدوية السكري والإنسولين أو الضغط أو الغدة أو الكوليسترول أو النفسية) دون إشراف مباشر من الطبيب المعالج.</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-stone-900/60 border border-stone-700/80">
-                  <strong class="text-amber-300 block mb-1">الموقف العلمي:</strong>
-                  لم يخضع النظام لتجارب سريرية معتمدة، وتحذّر المراجعات الطبية من أن منع الخضروات الورقية والبقوليات والبيض والألبان لفترات طويلة قد يسبب نقصاً في الألياف والفيتامينات، لذا يُنصح دائماً باستشارة طبيب أو أخصائي تغذية علاجية.
+                  <strong class="text-amber-300 block mb-1" data-i18n="disc_box2_t">الموقف العلمي والفئات الحساسة:</strong>
+                  <span data-i18n="disc_box2_p">لم يخضع النظام لتجارب سريرية معتمدة، وقد يسبب استبعاد الورقيات والبقوليات والألبان والبيض نقصاً في الألياف والفيتامينات، كما يجب على مرضى السكري والضغط والقلب والكلى والكوليسترول والنقرس والسيلياك والحوامل والأطفال استشارة الطبيب أولاً.</span>
                 </div>
               </div>
             </div>
@@ -435,21 +464,21 @@
           <div class="flex items-center gap-2.5">
             <span class="w-10 h-10 rounded-xl bg-emerald-900 border border-emerald-700 text-amber-200 flex items-center justify-center font-extrabold text-lg shadow-sm">ط</span>
             <div class="leading-tight">
-              <span class="block font-extrabold text-white text-base sm:text-lg">نظام الطيبات — الدليل التفاعلي</span>
-              <span class="block text-xs text-emerald-300/80">مرجع مبسّط مع المساعد الذكي «طيّب»</span>
+              <span class="block font-extrabold text-white text-base sm:text-lg" data-i18n="foot_title">نظام الطيبات — الدليل التفاعلي</span>
+              <span class="block text-xs text-emerald-300/80" data-i18n="foot_sub">مرجع مبسّط مع المساعد الذكي «طيّب»</span>
             </div>
           </div>
-          <p class="text-xs sm:text-sm text-emerald-200/80 leading-relaxed max-w-xl">
+          <p class="text-xs sm:text-sm text-emerald-200/80 leading-relaxed max-w-xl" data-i18n="foot_desc">
             دليل توضيحي تفاعلي لقوائم وقواعد نظام الطيبات يعمل على الموبايل والكمبيوتر حتى بدون إنترنت — مُعدّ للمعرفة والتثقيف العام ولا يُغني أبداً عن الاستشارة الطبية المتخصصة.
           </p>
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs font-semibold text-emerald-200/90 pt-1">
-            <a href="#rules" class="hover:text-amber-300 transition-colors">القواعد والصيام</a>
-            <a href="#foods-guide" class="hover:text-amber-300 transition-colors">دليل الأطعمة</a>
-            <a href="#meals" class="hover:text-amber-300 transition-colors">أمثلة وجبات</a>
-            <a href="#disclaimer" class="hover:text-amber-300 transition-colors">التنبيه الطبي</a>
+            <a href="#rules" class="hover:text-amber-300 transition-colors" data-i18n="nav_rules">القواعد والصيام</a>
+            <a href="#foods-guide" class="hover:text-amber-300 transition-colors" data-i18n="nav_foods">دليل الأطعمة</a>
+            <a href="#meals" class="hover:text-amber-300 transition-colors" data-i18n="nav_meals">أمثلة وجبات</a>
+            <a href="#disclaimer" class="hover:text-amber-300 transition-colors" data-i18n="nav_disclaimer">التنبيه الطبي</a>
             <button type="button" data-share-app class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-900 hover:bg-emerald-800 border border-emerald-700 text-amber-200 font-bold transition-colors cursor-pointer">
               <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-              <span>شارك التطبيق مع حبايبك</span>
+              <span data-i18n="foot_share">شارك التطبيق مع حبايبك</span>
             </button>
           </div>
         </div>
@@ -463,21 +492,21 @@
             </div>
 
             <div class="text-xs sm:text-sm text-emerald-50 leading-relaxed" dir="ltr" style="text-align: left;">
-              Designed &amp; Developed by <strong class="text-white">Eng. Taghreed Hamdy</strong> — Founder of <strong class="text-amber-300">Webify Solutions</strong> <span class="text-emerald-200/80">(Web &amp; UI/UX Solutions)</span>.
+              Designed &amp; Developed by <strong class="text-amber-300">Webify Solutions</strong> <span class="text-emerald-200/80">(Web, Apps &amp; UI/UX Solutions)</span>.
             </div>
 
-            <p class="text-xs text-emerald-200/90 font-semibold pt-0.5">
-              عاوز موقع أو تطبيق ذكي زي ده لمشروعك؟ تواصل معايا مباشرة 👇
+            <p class="text-xs text-emerald-200/90 font-semibold pt-0.5" data-i18n="foot_cta">
+              عاوز موقع أو تطبيق ذكي زي ده لمشروعك؟ تواصل معانا مباشرة 👇
             </p>
 
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <!-- WhatsApp -->
               <a
-                href="https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85.%20%D8%AA%D8%BA%D8%B1%D9%8A%D8%AF%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B7%D9%8A%D8%A8%D8%A7%D8%AA%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A"
+                href="https://wa.me/201080982618?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%81%D8%B1%D9%8A%D9%82%20Webify%20Solutions%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B7%D9%8A%D8%A8%D8%A7%D8%AA%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%8A"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="تواصل عبر واتساب 01080982618"
-                title="واتساب الشغل — 01080982618"
+                aria-label="تواصل مع Webify Solutions عبر واتساب 01080982618"
+                title="واتساب Webify Solutions — 01080982618"
                 class="w-10 h-10 rounded-full bg-[#25D366] hover:brightness-110 text-white flex items-center justify-center shadow-sm hover:scale-105 transition-all"
               >
                 <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -504,8 +533,8 @@
                 href="https://www.linkedin.com/in/taghreed-hamdy-2a02013b9"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="حساب لينكدإن Eng. Taghreed Hamdy"
-                title="لينكدإن — Eng. Taghreed Hamdy"
+                aria-label="حساب لينكدإن — Webify Solutions"
+                title="LinkedIn — Webify Solutions"
                 class="w-10 h-10 rounded-full bg-[#0A66C2] hover:brightness-110 text-white flex items-center justify-center shadow-sm hover:scale-105 transition-all"
               >
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -518,8 +547,8 @@
                 href="https://github.com/ghamdy82-lab"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="حساب جيت هاب ghamdy82-lab"
-                title="GitHub — أعمال البرمجة"
+                aria-label="أعمال البرمجة على GitHub — Webify Solutions"
+                title="GitHub — Webify Solutions"
                 class="w-10 h-10 rounded-full bg-stone-800 hover:bg-stone-700 border border-stone-600/70 text-white flex items-center justify-center shadow-sm hover:scale-105 transition-all"
               >
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -527,15 +556,15 @@
                 </svg>
               </a>
 
-              <!-- Gmail / Email -->
+              <!-- Email -->
               <a
-                href="mailto:ghamdy82@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82"
-                aria-label="تواصل عبر البريد الإلكتروني ghamdy82@gmail.com"
-                title="راسلني على البريد الإلكتروني"
+                href="mailto:ghamdy82@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%E2%80%94%20Webify%20Solutions"
+                aria-label="تواصل مع Webify Solutions عبر البريد الإلكتروني"
+                title="Email — Webify Solutions"
                 class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs shadow-sm hover:scale-105 transition-all"
               >
                 <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
-                <span dir="ltr">ghamdy82@gmail.com</span>
+                <span data-i18n="foot_email_btn">راسلنا بالإيميل</span>
               </a>
             </div>
           </div>
@@ -543,8 +572,8 @@
       </div>
 
       <!-- شريط الحقوق السفلي -->
-      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-emerald-300/75 text-center sm:text-right">
-        <span>© 2026 نظام الطيبات — الدليل التفاعلي الشامل.</span>
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-emerald-300/75 text-center sm:text-start">
+        <span data-i18n="foot_copy">© 2026 نظام الطيبات — الدليل التفاعلي الشامل.</span>
         <span dir="ltr">Crafted with 💚 by <strong class="text-amber-300/90">Webify Solutions</strong></span>
       </div>
     </div>
@@ -552,115 +581,130 @@
 
   <script>
     const FOOD_ITEMS = [
-      // === مسموح (Allowed) ===
-      { id: 1, name: 'الأرز المصري (والأرز بأنواعه)', category: 'grains', status: 'allowed', note: 'من الأساسيات المفتوحة في النظام، يُطهى بدون بصل أو ثوم.' },
-      { id: 2, name: 'البطاطس والبطاطا الحلوة', category: 'grains', status: 'allowed', note: 'مسموحة بكل أشكالها (مسلوقة، محمرة، مقلية، شيبسي منزلي، أو مطبوخة بدون بصل أو ثوم).' },
-      { id: 3, name: 'زيت الزيتون البكر', category: 'fats_dairy', status: 'allowed', note: 'من أهم الدهون الأساسية، ويُفضل أن يكون من مصدر موثوق غير مغشوش.' },
-      { id: 4, name: 'الزبدة الطبيعية والسمنة البلدي', category: 'fats_dairy', status: 'allowed', note: 'مسموحة في الطهي والإفطار بديلاً عن الزيوت المهدرجة.' },
-      { id: 5, name: 'زيت الذرة وزيت دوار الشمس', category: 'fats_dairy', status: 'allowed', note: 'مسموحان في التحضير والطهي.' },
-      { id: 6, name: 'الأجبان الصفراء والناضجة', category: 'fats_dairy', status: 'allowed', note: 'الشيدر، الفلمنك، الجودا، الموتزاريلا، الكشكفال، البارميزان، الريكفورد، والجبنة المطبوخة (مثلثات).' },
-      { id: 7, name: 'الأسماك البحرية الطبيعية', category: 'protein', status: 'allowed', note: 'أسماك البحر غير المستزرعة بجميع أنواعها، وتُفضل مشوية (ضمن حصة البروتين يوم ويوم).' },
-      { id: 8, name: 'الحمام', category: 'protein', status: 'allowed', note: 'الطائر الوحيد المسموح في النظام (مشوي أو محشي أرز أو فريك).' },
-      { id: 9, name: 'الأرانب', category: 'protein', status: 'allowed', note: 'مسموحة ضمن خيارات البروتين الحيواني.' },
-      { id: 10, name: 'الكبدة والكوارع ولحمة الرأس والممبار والعكاوي', category: 'protein', status: 'allowed', note: 'الكبدة الضاني والكندوز والأحشاء مسموحة (مع الحفاظ على كميات معتدلة).' },
-      { id: 11, name: 'الفراولة والتوت والعنب', category: 'fruits', status: 'allowed', note: 'مسموحة طازجة أو عصير، ويفضل صنف واحد في المرة.' },
-      { id: 12, name: 'عصير القصب', category: 'fruits', status: 'allowed', note: 'مسموح كمشروب طبيعي.' },
-      { id: 13, name: 'العسل الأبيض والسكر الأبيض والكراميل', category: 'sweets', status: 'allowed', note: 'مسموحة للتحلية بديلاً عن المحليات الصناعية.' },
-      { id: 14, name: 'النوتيلا والشوكولاتة العادية والبونبون', category: 'sweets', status: 'allowed', note: 'مسموحة ما عدا الشوكولاتة الداكنة (الدارك) والإكلير.' },
-      { id: 15, name: 'البسبوسة', category: 'sweets', status: 'allowed', note: 'الحلوى الشرقية الوحيدة المسموحة، ويُفضل شراؤها من المحلات لعدم احتوائها على لبن أو زبادي أو بيض.' },
-      { id: 16, name: 'الحلاوة الطحينية الغامقة والطحينة الغامقة', category: 'sweets', status: 'allowed', note: 'مسموحة بشرط أن تكون غامقة ومن مصدر ثقة.' },
-      { id: 17, name: 'اللب السوري (بذور دوار الشمس)', category: 'sweets', status: 'allowed', note: 'مسموح للتسلية.' },
-      { id: 18, name: 'القهوة التركي', category: 'drinks', status: 'allowed', note: 'مسموحة بشرط شرائها من مكان مضمون لتجنب البن المغشوش.' },
-      { id: 19, name: 'المغات ومشروبات رمضان الطبيعية', category: 'drinks', status: 'allowed', note: 'مثل الكركديه والتمر هندي الطبيعي والخروب.' },
-      { id: 20, name: 'الزيتون', category: 'drinks', status: 'allowed', note: 'النوع الوحيد المسموح من المخللات في النظام.' },
-      { id: 21, name: 'خل القصب الطبيعي', category: 'drinks', status: 'allowed', note: 'مكون يومي أساسي على الشوربة أو الأرز أو الماء بعد الأكل باعتدال.' },
+      // === مسموح يومياً (Allowed) ===
+      { id: 1, name: 'الأرز المصري والبسمتي', category: 'grains', status: 'allowed', note: 'من الأساسيات اليومية المفتوحة في النظام (أبيض أو حبة وحبة أو بشوربة)، يُطهى بدون بصل أو ثوم أو شعيرية.' },
+      { id: 2, name: 'البطاطس بكل طرق طهيها', category: 'grains', status: 'allowed', note: 'مسموحة يومياً عند الجوع (مسلوقة، مهروسة، مشوية، محمرة، في الإير فراير، أو شيبسي منزلي بالملح بدون بصل أو ثوم).' },
+      { id: 3, name: 'توست القمح الكامل بالردة (النخالة)', category: 'grains', status: 'allowed', note: 'الخبز الوحيد المسموح يومياً في النظام (مثل ريتش بيك قمح كامل بالردة). تنبيه: يحتوي على جلوتين فغير مناسب لمرضى السيلياك وحساسية القمح.' },
+      { id: 4, name: 'زيت الزيتون البكر', category: 'fats_dairy', status: 'allowed', note: 'من أهم الدهون الأساسية اليومية، ويُفضل من مصدر موثوق غير مغشوش.' },
+      { id: 5, name: 'الزبدة الطبيعية والسمنة والقشطة البلدي', category: 'fats_dairy', status: 'allowed', note: 'مسموحة يومياً بديلاً عن السمن النباتي والزيوت المهدرجة (يُنصح لمرضى الكوليسترول والمرارة والقلب بالاعتدال ومراجعة الطبيب).' },
+      { id: 6, name: 'زيت الذرة وزيت دوار الشمس النقي', category: 'fats_dairy', status: 'allowed', note: 'مسموحان للتحمير والطهي بديلاً عن الزيوت المهدرجة.' },
+      { id: 7, name: 'الأجبان الصفراء المعتّقة والمطبوخة', category: 'fats_dairy', status: 'allowed', note: 'الشيدر، الفلمنك، الجودا، الموتزاريلا، الإمنتال، الكشكفال، البارميزان، الريكفورد، والمثلثات/الكاسات (بشرط طبيعية 100% خالية من الزيوت المهدرجة).' },
+      { id: 8, name: 'الفواكه المسموحة (صنف واحد في المرة)', category: 'fruits', status: 'allowed', note: 'التمر (1–6 حبات)، التين، العنب، الموز، التوت، الخوخ، المشمش، البرقوق، الكرز، والفراولة — باعتدال وصنف واحد بدون خلط (تنبيه لمرضى السكري).' },
+      { id: 9, name: 'عصير القصب والعصائر الطبيعية المسموحة', category: 'fruits', status: 'allowed', note: 'مسموح باعتدال بديلاً عن المشروبات الغازية والبودرة (مرضى السكري يراجعون الطبيب أولاً).' },
+      { id: 10, name: 'العسل الأبيض والسكر الأبيض والكراميل', category: 'sweets', status: 'allowed', note: 'مسموحة باعتدال في قوائم د. ضياء بديلاً عن المحليات الصناعية (تنبيه طبي مهم: مرضى السكري ومقاومة الإنسولين يلتزمون بتعليمات الطبيب).' },
+      { id: 11, name: 'القهوة التركي السادة والكاكاو بالماء والزعتر', category: 'drinks', status: 'allowed', note: 'القهوة التركي من مكان موثوق بدون حليب، والكاكاو بالماء، والزعتر المغلي مسموحون يومياً باعتدال.' },
+      { id: 12, name: 'الزيتون (أخضر وأسود)', category: 'drinks', status: 'allowed', note: 'النوع الوحيد المسموح يومياً من المخللات في النظام (يُفضّل شطفه لتقليل الملح خاصة لمرضى الضغط).' },
+      { id: 13, name: 'خل القصب الطبيعي', category: 'drinks', status: 'allowed', note: 'مكون يومي أساسي على الشوربة أو الأرز أو الماء بعد الأكل باعتدال (يُتجنب لمرضى القرحة وارتجاع المريء).' },
 
-      // === حاجات تتاخد مرة بس / على فترات / بشروط (Conditional) ===
-      { id: 22, name: 'اللحم البقري أو الجاموسي (كندوز / بتلو)', category: 'protein', status: 'conditional', note: 'مرة واحدة فقط في الأسبوع — يُفضّل السن أو الموزة، ويُشترط سلقه جيداً جداً (Well-done) ثم تحميره.' },
-      { id: 23, name: 'اللحم الضاني أو الجملي', category: 'protein', status: 'conditional', note: 'بحد أقصى مرتين في الأسبوع، وبكمية معتدلة في الوجبة.' },
-      { id: 24, name: 'قاعدة البروتين الحيواني (يوم ويوم)', category: 'protein', status: 'conditional', note: 'وجبة بروتين واحدة يوم بعد يوم بحد أقصى 3 مرات أسبوعياً (و4 أيام بدون لحوم أو أسماك).' },
-      { id: 25, name: 'توست القمح الكامل بالردة (النخالة)', category: 'grains', status: 'conditional', note: 'الخبز الوحيد المسموح بشروط: قمح كامل بالردة فقط (مثل ريتش بيك في مصر) بديلاً عن كل المخبوزات.' },
-      { id: 26, name: 'الفريك والبرغل', category: 'grains', status: 'conditional', note: 'مسموحان على فترات متباعدة فقط وليس بشكل يومي.' },
-      { id: 27, name: 'الذرة (فشار / مشوية / مسلوقة)', category: 'grains', status: 'conditional', note: 'تُؤكل على فترات (مش باستمرار) مع التأكد من المضغ الجيد جداً.' },
-      { id: 28, name: 'المحاشي (كوسة / باذنجان / فلفل / كرنب)', category: 'veg', status: 'conditional', note: 'مرة واحدة كل 3 أسابيع أو شهر بدون تكرار (مع تقشير ورق الكرنب إن أمكن).' },
-      { id: 29, name: 'الشاي الأخضر', category: 'drinks', status: 'conditional', note: 'مسموح مرة واحدة في الأسبوع أو الأسبوعين أو الشهر.' },
-      { id: 30, name: 'المكسرات الناعمة (عين جمل، كاجو، فستق، صنوبر)', category: 'sweets', status: 'conditional', note: 'مرة كل أسبوعين أو ثلاثة أو في المناسبات فقط، ويجب أن تكون مطحونة أو كريمة أو ممضوغة جيداً جداً.' },
-      { id: 31, name: 'التمر والرطب والتين والموز', category: 'fruits', status: 'conditional', note: 'يُؤكل صنف واحد فقط منهم في المرة بكميات قليلة وعلى فترات متباعدة.' },
-      { id: 32, name: 'التفاح والكمثرى', category: 'fruits', status: 'conditional', note: 'مسموحان بشرط تقشيرهما تماماً قبل الأكل (بدون قشر).' },
-      { id: 33, name: 'الجوافة', category: 'fruits', status: 'conditional', note: 'مسموحة أكلاً أو عصيراً بشرط إزالة البذر.' },
-      { id: 34, name: 'المانجو', category: 'fruits', status: 'conditional', note: 'تُشرب عصيراً فقط (لتقطيع أليافها) ولا تُؤكل كاملة.' },
-      { id: 35, name: 'الرمان والتين الشوكي', category: 'fruits', status: 'conditional', note: 'يُعصران ويُشربان مصفّيين بدون بذر أو قشر.' },
-      { id: 36, name: 'العصائر المعلبة والمربى ومهلبية النشا وقمر الدين', category: 'sweets', status: 'conditional', note: 'باعتدال وعلى فترات وليس يومياً (قمر الدين بالماء، وتُتجنب عصائر البرتقال والمانجو المعلبة حسب بعض القوائم).' },
-      { id: 37, name: 'الجبنة الرومي', category: 'fats_dairy', status: 'conditional', note: 'مسموحة بكميات قليلة ومن نوع جيد ومضمون فقط.' },
-      { id: 38, name: 'الكوسة والبامية والباذنجان', category: 'veg', status: 'conditional', note: 'خضروات ثانوية للتغيير فقط (الكوسة درجة ثانية، البامية ثالثة، الباذنجان رابعة) لمن لا يتعب منها.' },
-      { id: 39, name: 'حلاوة المولد (عدا الممنوعات)', category: 'sweets', status: 'conditional', note: 'مسموحة في موسمها ما عدا الملبن والنوجا (لاحتوائهما على دقيق) والحذر من الفولية.' },
+      // === بشروط / على فترات / يوم آه ويوم لأ (Conditional) ===
+      { id: 14, name: 'قاعدة البروتين الحيواني (يوم آه ويوم لأ)', category: 'protein', status: 'conditional', note: 'وجبة بروتين واحدة يوم بعد يوم بحد أقصى 3 مرات أسبوعياً (و4 أيام راحة بدون لحوم أو أسماك).' },
+      { id: 15, name: 'اللحم البقري والجاموسي (كندوز / بتلو)', category: 'protein', status: 'conditional', note: 'مرة واحدة فقط أسبوعياً ضمن حصة البروتين — يُفضّل الموزة أو السن، ويُشترط سلقه جيداً جداً (Well-done) ثم تحميره.' },
+      { id: 16, name: 'اللحم الضاني والماعز والجملي', category: 'protein', status: 'conditional', note: 'بحد أقصى مرتين في الأسبوع ضمن قاعدة «يوم آه ويوم لأ»، وبكمية معتدلة بدون بصل أو ثوم.' },
+      { id: 17, name: 'الأسماك البحرية الطبيعية والتونة', category: 'protein', status: 'conditional', note: 'سردين، ماكريل، قاروص، دنيس، بربوني، أو تونة قطع مصفّاة في ماء وملح/زيت زيتون — ضمن حصة البروتين «يوم آه».' },
+      { id: 18, name: 'الحمام والسمان والأرانب', category: 'protein', status: 'conditional', note: 'الطيور واللحوم البيضاء الخفيفة المسموحة ضمن قاعدة «يوم آه ويوم لأ» (بدون بصل أو ثوم).' },
+      { id: 19, name: 'الكبدة والكوارع والعكاوي والممبار ولحمة الرأس', category: 'protein', status: 'conditional', note: 'مسموحة في «يوم آه» باعتدال بدون بصل أو ثوم أو خضرة ورقية أو بهارات حارة (تنبيه طبي لمرضى النقرس والكوليسترول والحوامل).' },
+      { id: 20, name: 'الكفتة والكباب المشوي المنزلي', category: 'protein', status: 'conditional', note: 'مسموحة في «يوم آه» بشرط تحضيرها بالمنزل من لحم مسموح بالملح فقط بدون بصل أو ثوم أو بقسماط أو صويا.' },
+      { id: 21, name: 'شوربة العظام (المواسير) وشوربة اللحمة', category: 'protein', status: 'conditional', note: 'ممتازة وتُؤخذ حتى في «يوم لأ» مع الأرز وملعقة خل قصب، بشرط تحضيرها بدون بصل أو ثوم أو مكعبات مرقة.' },
+      { id: 22, name: 'البطاطا الحلوة', category: 'grains', status: 'conditional', note: 'مختلف عليها بين قوائم الطيبات؛ بعضها يسمح بها باعتدال وأخرى تقيّدها. تُؤكل بكمية صغيرة على فترات إن لم تسبب ثقل هضم.' },
+      { id: 23, name: 'الفريك والبرغل والذرة والفشار', category: 'grains', status: 'conditional', note: 'مسموحة على فترات متباعدة وليس يومياً، مع التأكد من مضغ الذرة والفشار جيداً جداً.' },
+      { id: 24, name: 'الأرز المعمر', category: 'grains', status: 'conditional', note: 'مسموح بشرط تحضيره بالشوربة والسمنة البلدي والقشطة البلدي فقط بدون حليب سائل.' },
+      { id: 25, name: 'الجبنة الرومي (التركي)', category: 'fats_dairy', status: 'conditional', note: 'مسموحة بكميات قليلة ومن نوع معتّق مضمون خالٍ من الزيوت المهدرجة (انتبه للملح لمرضى الضغط).' },
+      { id: 26, name: 'القلقاس والكوسة والبامية والباذنجان والقرع والمشروم', category: 'veg', status: 'conditional', note: 'خضروات ثانوية للتغيير على فترات لمن لا يتعب منها، تُطهى جيداً بالشوربة والسمنة بدون بصل أو ثوم أو سلق/خضرة.' },
+      { id: 27, name: 'المحاشي (كوسة / باذنجان / فلفل / كرنب)', category: 'veg', status: 'conditional', note: 'مرة واحدة كل 3–4 أسابيع بدون بصل أو ثوم أو خضرة ورقية (ومع تقشير ورق الكرنب؛ وورق العنب ممنوع).' },
+      { id: 28, name: 'صلصة الطماطم في الطبيخ', category: 'veg', status: 'conditional', note: 'الأصل الطبخ بالشوربة والسمنة بدون تسبيك أو صلصة جاهزة؛ وبعض القوائم تتساهل في كمية قليلة جداً من عصير طماطم مصفّى ومطبوخ.' },
+      { id: 29, name: 'التفاح والكمثرى والجوافة', category: 'fruits', status: 'conditional', note: 'التفاح والكمثرى مقشّرين تماماً (بدون قشر)، والجوافة منزوعة البذر.' },
+      { id: 30, name: 'الرمان والتين الشوكي والمانجو والموالح', category: 'fruits', status: 'conditional', note: 'الرمان والتين الشوكي عصير مصفّى فقط، المانجو عصيراً أفضل، والبرتقال واليوسفي والليمون بأقل قدر (مرة أسبوعياً).' },
+      { id: 31, name: 'قمر الدين والياميش (زبيب / مشمشية / تين مجفف)', category: 'fruits', status: 'conditional', note: 'قمر الدين بالماء على فترات، والياميش بكمية صغيرة وصنف واحد ومضغ جيد (تنبيه لمرضى السكري).' },
+      { id: 32, name: 'البسبوسة الجاهزة والشوكولاتة العادية والنوتيلا', category: 'sweets', status: 'conditional', note: 'على فترات متباعدة وبكمية صغيرة (البسبوسة بدون حليب أو بيض، وتُتجنب الدارك شوكليت حسب القوائم الأصلية).' },
+      { id: 33, name: 'الحلاوة الطحينية والطحينة الغامقة والعسل الأسود', category: 'sweets', status: 'conditional', note: 'الطحينة والحلاوة الغامقة من مصدر ثقة (خالية من اللبن البودرة والمهدرج)، والعسل الأسود بكمية صغيرة مع تنبيه للسكري والحموضة.' },
+      { id: 34, name: 'المكسرات الناعمة واللب السوري', category: 'sweets', status: 'conditional', note: 'عين الجمل والكاجو والفستق والصنوبر: مرة كل أسبوعين أو ثلاثة مطحونة أو ممضوغة جيداً؛ واللب السوري باعتدال.' },
+      { id: 35, name: 'المربى ومهلبية النشا بالماء وحلاوة المولد', category: 'sweets', status: 'conditional', note: 'على فترات وليس يومياً (المهلبية بالماء بدون حليب، والسمسمية مسموحة بموسمها دون الملبن والنوجا والفولية).' },
+      { id: 36, name: 'الينسون والنعناع والمغات والكركديه البارد', category: 'drinks', status: 'conditional', note: 'الينسون والنعناع دافئاً بعد الأكل، والمغات باعتدال، والكركديه منقوعاً على البارد على فترات.' },
+      { id: 37, name: 'الشاي الأخضر والإسبريسو/الأمريكانو السادة', category: 'drinks', status: 'conditional', note: 'الشاي الأخضر مرة كل أسبوع أو أسبوعين؛ والإسبريسو والأمريكانو من بن طبيعي سادة بدون حليب باعتدال.' },
+      { id: 38, name: 'الخروب والتمر هندي الطبيعي', category: 'drinks', status: 'conditional', note: 'مسموحان طبيعياً بالمنزل باعتدال بديلاً عن العصائر البودرة والسوبيا (مع تنبيه لمرضى السكري).' },
 
       // === مرفوض / ممنوع (Prohibited) ===
-      { id: 40, name: 'الدقيق الأبيض والمخبوزات بأنواعها', category: 'grains', status: 'prohibited', note: 'العيش البلدي، الشامي، الفينو، الكيزر، الصاج، الباتيه، الكرواسون، البيتزا، الفطير، الكحك، البسكويت، الرايس كيك، البقسماط.' },
-      { id: 41, name: 'المكرونة واللازانيا والكسكسي والسمبوسة', category: 'grains', status: 'prohibited', note: 'ممنوعة تماماً حتى المصنوعة من القمح الكامل أو الشوفان.' },
-      { id: 42, name: 'دقيق الشوفان ودقيق الذرة وبسكويت الدايجستف', category: 'grains', status: 'prohibited', note: 'ممنوعة ضمن قائمة المخبوزات والدقيق.' },
-      { id: 43, name: 'الحلويات الشرقية والغربية (عدا البسبوسة)', category: 'sweets', status: 'prohibited', note: 'الكنافة، الجلاش، الرقاق، بلح الشام، الزلابيا، التورتة، الجاتوه، الإكلير، الشوكولاتة الدارك، الملبن والنوجا.' },
-      { id: 44, name: 'الحليب الطازج والبودرة والزبادي والرايب', category: 'fats_dairy', status: 'prohibited', note: 'اللبن البقري والجاموسي والبودرة واللبنة والكريمر (3 في 1) والكريمة اللباني والكريم شانتيه.' },
-      { id: 45, name: 'الجبنة البيضاء والقريش', category: 'fats_dairy', status: 'prohibited', note: 'ممنوعة بجميع أنواعها.' },
-      { id: 46, name: 'البيض', category: 'protein', status: 'prohibited', note: 'ممنوع تماماً بجميع طرق طهيه.' },
-      { id: 47, name: 'الدجاج (الفراخ) والبط والوز والرومي', category: 'protein', status: 'prohibited', note: 'كل الدواجن وكبد وقوانص الفراخ ممنوعة (يُستثنى الحمام فقط).' },
-      { id: 48, name: 'الأسماك المستزرعة والجمبري والسبيط', category: 'protein', status: 'prohibited', note: 'البلطي، البوري، أسماك المزارع، الجمبري، السبيط، والبطارخ ممنوعة.' },
-      { id: 49, name: 'البقوليات', category: 'veg', status: 'prohibited', note: 'الفول، العدس، الفاصوليا، اللوبيا، الحمص، البسلة، واللوز والبندق والسوداني (حسب بعض القوائم).' },
-      { id: 50, name: 'الخضروات الورقية والنيئة', category: 'veg', status: 'prohibited', note: 'الخيار، الخس، الجرجير، البقدونس، الكرفس، الكزبرة، السبانخ، الملوخية، الطماطم، الجزر، الفلفل، القرنبيط.' },
-      { id: 51, name: 'البطيخ والشمام', category: 'fruits', status: 'prohibited', note: 'ممنوعان أكلاً وشرباً كعصير.' },
-      { id: 52, name: 'المياه الغازية ومشروبات الطاقة والشعير', category: 'drinks', status: 'prohibited', note: 'البيبسي والسبرايت (دايت أو عادي)، مشروبات الطاقة، الشعير، والماء القلوي.' },
-      { id: 53, name: 'الشاي الأحمر/الأسود والنسكافيه والميرامية والبابونج', category: 'drinks', status: 'prohibited', note: 'الشاي الأسود والنسكافيه والعصائر البودرة والميرامية والبابونج من الممنوعات.' },
-      { id: 54, name: 'المخللات (ما عدا الزيتون)', category: 'drinks', status: 'prohibited', note: 'كل المخللات ممنوعة باستثناء الزيتون.' }
+      { id: 39, name: 'الدقيق الأبيض والمخبوزات بأنواعها', category: 'grains', status: 'prohibited', note: 'العيش البلدي، الشامي، الفينو، السن، الكيزر، الصاج، التورتيلا، الكريب، الباتيه، الكرواسون، البيتزا، الفطير، الكحك، البسكويت، الرايس كيك، البقسماط.' },
+      { id: 40, name: 'المكرونة والشعيرية واللازانيا والكسكسي والإندومي', category: 'grains', status: 'prohibited', note: 'ممنوعة تماماً حتى المصنوعة من القمح الكامل أو الشوفان، وكذلك الجلاش والرقاق والسمبوسك.' },
+      { id: 41, name: 'الشوفان ودقيق الذرة وبسكويت الدايجستف', category: 'grains', status: 'prohibited', note: 'ممنوعة تماماً ضمن قائمة الدقيق والمخبوزات.' },
+      { id: 42, name: 'الحليب السائل والبودرة والزبادي والرايب واللبنة', category: 'fats_dairy', status: 'prohibited', note: 'اللبن البقري والجاموسي والبودرة والخالي من اللاكتوز والكريمر (3 في 1) والكريمة اللباني والكريم شانتيه.' },
+      { id: 43, name: 'الجبنة البيضاء والقريش والفيتا والحلوم', category: 'fats_dairy', status: 'prohibited', note: 'ممنوعة بجميع أنواعها (البديل: الأجبان الصفراء الطبيعية).' },
+      { id: 44, name: 'الألبان النباتية (لوز، شوفان، صويا) والزيوت المهدرجة', category: 'fats_dairy', status: 'prohibited', note: 'ألبان اللوز والشوفان والصويا ممنوعة لأصلها الممنوع، والسمن النباتي والمارجرين وزيت النخيل ممنوعة تماماً.' },
+      { id: 45, name: 'الدواجن (الفراخ، البط، الوز، الرومي) والبيض', category: 'protein', status: 'prohibited', note: 'جميع الدواجن وكبد وقوانص الفراخ والبيض بكل أشكاله ممنوعة في النسخة الأصلية (يُستثنى الحمام والسمان فقط).' },
+      { id: 46, name: 'الأسماك المستزرعة والمأكولات البحرية والفسيخ والرنجة', category: 'protein', status: 'prohibited', note: 'البلطي، البوري، القراميط، الجمبري، السبيط، الكاليماري، الكابوريا، البطارخ، الفسيخ، الرنجة، والملوحة ممنوعة تماماً.' },
+      { id: 47, name: 'اللحوم المصنّعة والسجق والحواوشي والشاورما', category: 'protein', status: 'prohibited', note: 'اللانشون، البسطرمة، السوسيس، الهوت دوج، البرجر التجاري، السجق، الحواوشي، الشاورما، وشوربة الفراخ ومكعبات المرقة.' },
+      { id: 48, name: 'البقوليات والكشري والفول والطعمية', category: 'veg', status: 'prohibited', note: 'الفول، الطعمية، العدس، الكشري، الفاصوليا، اللوبيا، الحمص، البسلة، الترمس، وفول الصويا ممنوعة تماماً.' },
+      { id: 49, name: 'الخضروات الورقية والنيئة والملوخية والسلطة', category: 'veg', status: 'prohibited', note: 'الملوخية، الخس، الجرجير، البقدونس، الشبت، الكزبرة، السبانخ، السلق، ورق العنب، الخيار، الطماطم النيئة، الجزر، الفلفل النيء، البروكلي، والقرنبيط.' },
+      { id: 50, name: 'البصل والثوم والتوابل الحارة والصلصات الجاهزة', category: 'veg', status: 'prohibited', note: 'البصل والثوم والفلفل الأسود والشطة والكمون والزنجبيل والقرفة والكاتشب والمايونيز وصويا صوص وبذور الشيا والكتان (حسب القوائم الأصلية).' },
+      { id: 51, name: 'البطيخ والشمام والكيوي والأناناس والعصائر البودرة', category: 'fruits', status: 'prohibited', note: 'ممنوعون أكلاً وعصيراً، ومعهم العصائر سريعة التحضير (تانج وغيرها).' },
+      { id: 52, name: 'الحلويات الشرقية والغربية (عدا البسبوسة)', category: 'sweets', status: 'prohibited', note: 'الكنافة، البقلاوة، القطايف، بلح الشام، الزلابية، أم علي، الكيك، التورتة، الدوناتس، الإكلير، الشوكولاتة الدارك، الملبن والنوجا، والآيس كريم بالحليب.' },
+      { id: 53, name: 'السكر الدايت والمحليات الصناعية (ستيفيا / سويتال)', category: 'sweets', status: 'prohibited', note: 'ممنوعة في النظام (لكن لمرضى السكري يجب اتباع توجيهات الطبيب المعالج).' },
+      { id: 54, name: 'البندق واللوز والفول السوداني واللب الأبيض والأسمر', category: 'sweets', status: 'prohibited', note: 'ممنوعون في القوائم الأصلية بما في ذلك زبدة الفول السوداني وزبدة اللوز.' },
+      { id: 55, name: 'الشاي الأحمر والنسكافيه والمياه الغازية والسوبيا', category: 'drinks', status: 'prohibited', note: 'الشاي الأسود/الأحمر، النسكافيه، 3 في 1، القهوة بالحليب (لاتيه/كابتشينو/فرنسي)، البيبسي والصودا (عادي ودايت)، الشعير، مشروبات الطاقة، السوبيا، البابونج، والميرمية.' },
+      { id: 56, name: 'المخللات والطرشي والخل الأبيض الصناعي', category: 'drinks', status: 'prohibited', note: 'كل المخللات ممنوعة باستثناء الزيتون، والخل الأبيض الصناعي ممنوع (البديل: خل القصب الطبيعي).' }
     ];
 
-    const MEAL_IDEAS = {
+    window.TAYBAT_FOOD_ITEMS = FOOD_ITEMS;
+
+    const MEAL_IDEAS_AR = {
       breakfast: [
-        { title: 'توست بالزبدة والجبنة الشيدر', desc: 'شرائح توست قمح كامل بالردة + زبدة طبيعية + جبنة شيدر أو جودة + زيتون، مع كوب قهوة تركي.' },
-        { title: 'بطاطس محمرة أو مسلوقة بالزبدة', desc: 'بطاطس محضّرة بالزبدة أو زيت الزيتون (بدون بصل أو ثوم) مع رشة ملح خفيفة.' },
-        { title: 'توست بالحلاوة الطحينية الغامقة أو المربى', desc: 'توست قمح كامل بالردة مع حلاوة طحينية غامقة أو زبدة ومربى (باعتدال).' }
+        { title: 'توست بالزبدة والجبنة الشيدر', desc: 'شرائح توست قمح كامل بالردة محمّصة + زبدة طبيعية + جبنة شيدر أو جودا طبيعية + زيتون، مع فنجان قهوة تركي سادة.' },
+        { title: 'بطاطس مهروسة أو مسلوقة بالزبدة', desc: 'بطاطس محضّرة بالزبدة البلدي أو زيت الزيتون والملح (بدون بصل أو ثوم) مع زيتون وزعتر.' },
+        { title: 'توست بالحلاوة الغامقة أو العسل', desc: 'توست قمح كامل بالردة مع زبدة وقشطة بلدي وعسل نحل، أو حلاوة طحينية غامقة باعتدال.' }
       ],
       lunch: [
-        { title: 'أرز أبيض مع شوربة ولحم (أيام البروتين)', desc: 'أرز مصري مطهو بالسمنة البلدي + شوربة عظم أو كوارع بملعقة خل قصب + قطعة موزة مسلوقة جيداً ومحمرة (مرة أسبوعياً).' },
-        { title: 'سمك بحري مشوي مع أرز', desc: 'سمك بحري طبيعي مشوي + أرز أبيض، مع كوب ماء بخل القصب بعد الأكل.' },
-        { title: 'يوم بدون بروتين (أيام الفري من اللحوم)', desc: 'أرز مع بطاطس مطبوخة بدون بصل أو ثوم، أو حمام مشوي مع فريك على فترات متباعدة.' }
+        { title: 'يوم آه (لحوم): أرز وشوربة ولحم', desc: 'أرز مصري بالسمنة البلدي + شوربة عظم بملعقة خل قصب + لحم ضاني مشوي/مسلوق (أو موزة بقري مسلوقة جيداً ومحمرة مرة أسبوعياً، أو حمام/كبدة).' },
+        { title: 'يوم آه (بحري): سمك بحري مشوي وأرز', desc: 'سمك بحري طبيعي مشوي (سردين، ماكريل، قاروص، دنيس) بدون بصل وثوم + أرز أبيض + كوب ماء بخل القصب بعد الأكل.' },
+        { title: 'يوم لأ (راحة بدون بروتين حيواني)', desc: 'أرز أبيض أو حبة وحبة + شوربة عظام بخل قصب + بطاطس محمرة أو قلقاس/كوسة مطبوخة بالشوربة بدون بصل أو ثوم أو سلق.' }
       ],
       snacks: [
-        { title: 'فواكه مسموحة (صنف واحد)', desc: 'تفاح مقشر أو كمثرى مقشرة أو جوافة منزوعة البذر أو عصير رمان مصفّى أو عصير قصب.' },
-        { title: 'تحلية خفيفة', desc: 'قطعة بسبوسة من محل موثوق، أو تمر قليل، أو شوكولاتة عادية/نوتيلا بكمية صغيرة.' },
-        { title: 'مشروبات دافئة', desc: 'ماء دافئ على الريق صباحاً، قهوة تركي، مغات، أو شاي أخضر (مرة بالأسبوع/أسبوعين).' }
+        { title: 'فواكه مسموحة (صنف واحد)', desc: '3–6 تمرات، أو تفاحة/كمثرى مقشّرة، أو جوافة بدون بذر، أو عنب/موز، أو عصير رمان مصفّى أو عصير قصب.' },
+        { title: 'تحلية خفيفة على فترات', desc: 'قطعة بسبوسة جاهزة بدون حليب وبيض، أو شيبسي بيتي بالملح، أو ملعقة نوتيلا/شوكولاتة عادية صغيرة (مع تنبيه للسكري).' },
+        { title: 'مشروبات دافئة مريحة', desc: 'قهوة تركي سادة، كاكاو بالماء، مغات باعتدال، ينسون أو نعناع دافئ بعد الأكل، أو شاي أخضر مرة كل أسبوع أو أسبوعين.' }
       ]
     };
 
-    const CATEGORY_LABELS = {
-      grains: 'الحبوب والنشويات',
-      fats_dairy: 'الدهون والألبان والأجبان',
-      protein: 'اللحوم والطيور والأسماك',
-      fruits: 'الفواكه والعصائر',
-      veg: 'الخضروات والبقوليات',
-      sweets: 'الحلويات والمكسرات',
-      drinks: 'المشروبات والإضافات'
-    };
-
-    const STATUS_META = {
-      allowed: {
-        label: 'مسموح',
-        badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-200',
-        borderClass: 'border-emerald-200/90 hover:border-emerald-400',
-        dotClass: 'bg-emerald-600'
+    const CATEGORY_LABELS_BY_LANG = {
+      ar: {
+        grains: 'الحبوب والنشويات',
+        fats_dairy: 'الدهون والألبان والأجبان',
+        protein: 'اللحوم والطيور والأسماك',
+        fruits: 'الفواكه والعصائر',
+        veg: 'الخضروات والبقوليات',
+        sweets: 'الحلويات والمكسرات',
+        drinks: 'المشروبات والإضافات'
       },
-      conditional: {
-        label: 'مرة بس / بشروط',
-        badgeClass: 'bg-amber-100 text-amber-900 border-amber-200',
-        borderClass: 'border-amber-200/90 hover:border-amber-400',
-        dotClass: 'bg-amber-600'
-      },
-      prohibited: {
-        label: 'مرفوض',
-        badgeClass: 'bg-rose-100 text-rose-900 border-rose-200',
-        borderClass: 'border-rose-200/90 hover:border-rose-400',
-        dotClass: 'bg-rose-600'
+      en: {
+        grains: 'Grains & Starches',
+        fats_dairy: 'Fats, Dairy & Cheese',
+        protein: 'Meat, Poultry & Fish',
+        fruits: 'Fruits & Juices',
+        veg: 'Vegetables & Legumes',
+        sweets: 'Sweets & Nuts',
+        drinks: 'Drinks & Extras'
       }
     };
+
+    const STATUS_META_BY_LANG = {
+      ar: {
+        allowed: { label: 'مسموح يومياً', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-200', borderClass: 'border-emerald-200/90 hover:border-emerald-400', dotClass: 'bg-emerald-600' },
+        conditional: { label: 'بشروط / فترات', badgeClass: 'bg-amber-100 text-amber-900 border-amber-200', borderClass: 'border-amber-200/90 hover:border-amber-400', dotClass: 'bg-amber-600' },
+        prohibited: { label: 'مرفوض', badgeClass: 'bg-rose-100 text-rose-900 border-rose-200', borderClass: 'border-rose-200/90 hover:border-rose-400', dotClass: 'bg-rose-600' }
+      },
+      en: {
+        allowed: { label: 'Allowed Daily', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-200', borderClass: 'border-emerald-200/90 hover:border-emerald-400', dotClass: 'bg-emerald-600' },
+        conditional: { label: 'Conditional', badgeClass: 'bg-amber-100 text-amber-900 border-amber-200', borderClass: 'border-amber-200/90 hover:border-amber-400', dotClass: 'bg-amber-600' },
+        prohibited: { label: 'Avoid', badgeClass: 'bg-rose-100 text-rose-900 border-rose-200', borderClass: 'border-rose-200/90 hover:border-rose-400', dotClass: 'bg-rose-600' }
+      }
+    };
+
+    const LANG_KEY = 'taybat_lang_v1';
+    let currentLang = 'ar';
+    try {
+      const savedLang = localStorage.getItem(LANG_KEY);
+      if (savedLang === 'en' || savedLang === 'ar') currentLang = savedLang;
+    } catch (_) {}
+    window.TAYBAT_LANG = currentLang;
 
     const state = {
       activeStatus: 'all',
@@ -676,6 +720,31 @@
     const resetFiltersBtn = document.getElementById('reset-filters-btn');
     const mealsContent = document.getElementById('meals-content');
 
+    function getUiDict() {
+      const all = window.TAYBAT_UI || {};
+      return all[currentLang] || all.ar || {};
+    }
+
+    function getFoodDisplay(item) {
+      if (currentLang === 'en' && window.TAYBAT_FOOD_EN && window.TAYBAT_FOOD_EN[item.id]) {
+        const [name, note] = window.TAYBAT_FOOD_EN[item.id];
+        return { name, note };
+      }
+      return { name: item.name, note: item.note };
+    }
+
+    function normalizeSearchAr(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .trim();
+    }
+
     function updateHeroCounts() {
       document.getElementById('hero-count-allowed').textContent = FOOD_ITEMS.filter(i => i.status === 'allowed').length;
       document.getElementById('hero-count-conditional').textContent = FOOD_ITEMS.filter(i => i.status === 'conditional').length;
@@ -684,14 +753,22 @@
 
     function matchesSearchAndCategory(item) {
       const catMatch = state.activeCategory === 'all' || item.category === state.activeCategory;
-      const q = state.searchQuery.trim().toLowerCase();
+      const q = normalizeSearchAr(state.searchQuery);
       if (!q) return catMatch;
-      const text = (item.name + ' ' + item.note + ' ' + CATEGORY_LABELS[item.category]).toLowerCase();
+      const enPair = (window.TAYBAT_FOOD_EN && window.TAYBAT_FOOD_EN[item.id]) || ['', ''];
+      const text = normalizeSearchAr(
+        item.name + ' ' + item.note + ' ' +
+        enPair[0] + ' ' + enPair[1] + ' ' +
+        CATEGORY_LABELS_BY_LANG.ar[item.category] + ' ' +
+        CATEGORY_LABELS_BY_LANG.en[item.category]
+      );
       return catMatch && text.includes(q);
     }
 
     function renderFoods() {
       const baseFiltered = FOOD_ITEMS.filter(matchesSearchAndCategory);
+      const catLabels = CATEGORY_LABELS_BY_LANG[currentLang] || CATEGORY_LABELS_BY_LANG.ar;
+      const statusMeta = STATUS_META_BY_LANG[currentLang] || STATUS_META_BY_LANG.ar;
 
       document.querySelectorAll('.status-tab').forEach(btn => {
         const st = btn.getAttribute('data-status');
@@ -700,7 +777,7 @@
         if (countEl) countEl.textContent = count;
 
         const isActive = state.activeStatus === st;
-        btn.className = 'status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all ';
+        btn.className = 'status-tab px-4 py-2 rounded-xl text-sm font-bold border transition-all cursor-pointer ';
         if (isActive) {
           if (st === 'all') btn.className += 'bg-stone-900 text-white border-stone-900 shadow-sm';
           else if (st === 'allowed') btn.className += 'bg-emerald-800 text-white border-emerald-800 shadow-sm';
@@ -729,21 +806,22 @@
       foodsGrid.classList.remove('hidden');
 
       foodsGrid.innerHTML = finalItems.map(item => {
-        const meta = STATUS_META[item.status];
+        const meta = statusMeta[item.status];
+        const disp = getFoodDisplay(item);
         return `
           <article class="p-5 rounded-2xl bg-white border ${meta.borderClass} shadow-sm transition-all flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-start justify-between gap-2 mb-2.5">
                 <span class="text-[11px] font-bold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-full">
-                  ${CATEGORY_LABELS[item.category]}
+                  ${catLabels[item.category]}
                 </span>
                 <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full border ${meta.badgeClass} shrink-0">
                   <span class="w-1.5 h-1.5 rounded-full ${meta.dotClass}"></span>
                   ${meta.label}
                 </span>
               </div>
-              <h3 class="font-extrabold text-stone-900 text-base leading-snug mb-1.5">${item.name}</h3>
-              <p class="text-sm text-stone-600 leading-relaxed">${item.note}</p>
+              <h3 class="font-extrabold text-stone-900 text-base leading-snug mb-1.5">${disp.name}</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">${disp.note}</p>
             </div>
           </article>
         `;
@@ -754,7 +832,7 @@
       document.querySelectorAll('.cat-pill').forEach(pill => {
         const cat = pill.getAttribute('data-category');
         const active = state.activeCategory === cat;
-        pill.className = 'cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors ' +
+        pill.className = 'cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ' +
           (active ? 'bg-emerald-900 text-white border-emerald-900' : 'bg-white text-stone-700 border-stone-200 hover:bg-stone-100');
       });
     }
@@ -763,11 +841,12 @@
       document.querySelectorAll('.meal-tab').forEach(btn => {
         const tab = btn.getAttribute('data-meal-tab');
         const active = state.activeMealTab === tab;
-        btn.className = 'meal-tab px-4 py-2 rounded-xl text-sm font-bold transition-colors ' +
+        btn.className = 'meal-tab px-4 py-2 rounded-xl text-sm font-bold transition-colors cursor-pointer ' +
           (active ? 'bg-emerald-900 text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200');
       });
 
-      const list = MEAL_IDEAS[state.activeMealTab] || [];
+      const source = (currentLang === 'en' && window.TAYBAT_MEALS_EN) ? window.TAYBAT_MEALS_EN : MEAL_IDEAS_AR;
+      const list = source[state.activeMealTab] || [];
       mealsContent.innerHTML = list.map(m => `
         <div class="p-5 rounded-2xl bg-[#FAF8F3] border border-stone-200">
           <h3 class="font-extrabold text-stone-900 text-base mb-2">${m.title}</h3>
@@ -775,6 +854,51 @@
         </div>
       `).join('');
     }
+
+    function applyLanguage(lang, notifyBot = true) {
+      currentLang = lang === 'en' ? 'en' : 'ar';
+      window.TAYBAT_LANG = currentLang;
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (_) {}
+
+      const dict = getUiDict();
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'en' ? 'ltr' : 'rtl';
+      if (dict.page_title) document.title = dict.page_title;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+      });
+      document.querySelectorAll('[data-i18n-quick]').forEach((el) => {
+        const valKey = el.getAttribute('data-i18n-quick');
+        if (dict[valKey] !== undefined) el.setAttribute('data-quick', dict[valKey]);
+      });
+
+      const langBtn = document.getElementById('lang-toggle-btn');
+      if (langBtn && dict.lang_btn_title) {
+        langBtn.title = dict.lang_btn_title;
+      }
+
+      renderFoods();
+      renderMeals();
+      renderCategoryPills();
+
+      if (notifyBot) {
+        window.dispatchEvent(new CustomEvent('taybat-lang-change', { detail: { lang: currentLang } }));
+      }
+    }
+
+    document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+      applyLanguage(currentLang === 'ar' ? 'en' : 'ar', true);
+    });
 
     document.querySelectorAll('.status-tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -842,9 +966,7 @@
     });
 
     updateHeroCounts();
-    renderCategoryPills();
-    renderFoods();
-    renderMeals();
+
     // ================= مشاركة التطبيق بضغطة واحدة =================
     const shareToast = document.createElement('div');
     shareToast.id = 'app-share-toast';
@@ -865,24 +987,24 @@
 
     async function shareTaybatApp() {
       const appUrl = 'https://eltaybat-guide.web.app';
-      const shareTitle = 'نظام الطيبات — الدليل التفاعلي ومساعد طيّب 🌿';
-      const shareText = '🌿 تطبيق مجاني لنظام الطيبات (د. ضياء العوضي) بيشتغل حتى بدون نت!\nفيه دليل الأطعمة المسموحة والممنوعة، ومعاه المساعد الذكي «طيّب» بيكلمك بالعامية ويديكي بدائل وخطط تدرّج 💚\nجرّبيه وثبّتيه على موبايلك من هنا:';
+      const isEn = currentLang === 'en';
+      const shareTitle = isEn
+        ? 'Al-Taybat Diet — Interactive Guide & Tayyib Assistant 🌿'
+        : 'نظام الطيبات — الدليل التفاعلي ومساعد طيّب 🌿';
+      const shareText = isEn
+        ? '🌿 Free offline interactive guide for Al-Taybat Diet (Dr. Diaa El-Awady)!\nIncludes the full food guide + Tayyib smart assistant with daily meal plans & substitutes 💚\nTry and install it here:'
+        : '🌿 تطبيق مجاني لنظام الطيبات (د. ضياء العوضي) بيشتغل حتى بدون نت!\nفيه دليل الأطعمة المسموحة والممنوعة، ومعاه المساعد الذكي «طيّب» بيكلمك بالعامية ويديك بدائل وخطط تدرّج 💚\nجرّبه وثبّته على موبايلك من هنا:';
       const fullCopyText = `${shareText}\n${appUrl}`;
 
       if (navigator.share) {
         try {
-          await navigator.share({
-            title: shareTitle,
-            text: shareText,
-            url: appUrl
-          });
+          await navigator.share({ title: shareTitle, text: shareText, url: appUrl });
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
         }
       }
 
-      // احتياط للكمبيوتر أو المتصفحات التي لا تدعم نافذة المشاركة الأصلية
       let copied = false;
       if (navigator.clipboard && window.isSecureContext) {
         try {
@@ -904,11 +1026,8 @@
         } catch (_) {}
       }
 
-      if (copied) {
-        showShareToast('✅ تم نسخ رابط التطبيق! جاهز تبعتيه لحبايبك 💚');
-      } else {
-        showShareToast('🔗 رابط التطبيق: eltaybat-guide.web.app');
-      }
+      const dict = getUiDict();
+      showShareToast(copied ? (dict.share_toast_ok || '✅ Link copied!') : (dict.share_toast_fallback || '🔗 eltaybat-guide.web.app'));
     }
 
     document.querySelectorAll('[data-share-app]').forEach((btn) => {
@@ -918,20 +1037,25 @@
       });
     });
 
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
-    }
+    // تطبيق اللغة المحفوظة بعد تحميل عناصر الشات أيضاً
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage(currentLang, true);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
   </script>
- <!-- ================= مساعد نظام الطيبات الذكي (طيّب) ================= -->
+
+  <!-- ================= مساعد نظام الطيبات الذكي (طيّب) ================= -->
   <!-- 1. الزرار العائم -->
   <button
     id="taybat-chat-toggle"
     type="button"
     aria-label="كلم طيّب مساعد نظام الطيبات"
-    class="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-50 flex items-center gap-2 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-full bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-xl hover:bg-emerald-800 hover:scale-105 transition-all"
+    class="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-50 flex items-center gap-2 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-full bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-xl hover:bg-emerald-800 hover:scale-105 transition-all cursor-pointer"
   >
     <i data-lucide="message-circle" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-200"></i>
-    <span>اسأل طيّب 🌿</span>
+    <span data-i18n="chat_fab">اسأل طيّب 🌿</span>
   </button>
 
   <!-- 2. نافذة المحادثة (متجاوبة للموبايل والتابلت واللاب) -->
@@ -946,13 +1070,12 @@
           ط
         </span>
         <div>
-          <h3 class="font-bold text-sm leading-tight">طيّب — رفيقك في الطيبات 🌿</h3>
-          <span class="text-[11px] text-emerald-200 block">اكتب أو سجّل بصوتك قبل ما تاكل!</span>
+          <h3 class="font-bold text-sm leading-tight" data-i18n="chat_title">طيّب — رفيقك في الطيبات 🌿</h3>
+          <span class="text-[11px] text-emerald-200 block" data-i18n="chat_sub">اكتب أو سجّل بصوتك قبل ما تاكل!</span>
         </div>
       </div>
 
       <div class="flex items-center gap-1">
-        <!-- زرار مسح المحادثة المحفوظة -->
         <button
           id="taybat-chat-clear"
           type="button"
@@ -963,91 +1086,104 @@
           <i data-lucide="trash-2" class="w-4 h-4"></i>
         </button>
 
-        <!-- زرار تشغيل / كتم صوت طيّب -->
         <button
           id="taybat-voice-toggle"
           type="button"
           title="تشغيل أو كتم صوت طيّب"
           aria-label="تشغيل أو كتم صوت طيّب"
-          class="p-1.5 rounded-xl hover:bg-emerald-800 text-amber-200 transition-colors"
+          class="p-1.5 rounded-xl hover:bg-emerald-800 text-amber-200 transition-colors cursor-pointer"
         >
           <i id="taybat-voice-icon" data-lucide="volume-x" class="w-4 h-4"></i>
         </button>
 
-        <!-- زرار الإغلاق -->
         <button
           id="taybat-chat-close"
           type="button"
           aria-label="إغلاق المحادثة"
-          class="p-1.5 rounded-xl hover:bg-emerald-800 text-emerald-100 transition-colors"
+          class="p-1.5 rounded-xl hover:bg-emerald-800 text-emerald-100 transition-colors cursor-pointer"
         >
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <!-- منطقة الرسائل (مرنة وتاخد المساحة الكاملة) -->
+    <!-- منطقة الرسائل (مساحة قراءة صافية ومريحة) -->
     <div
       id="taybat-chat-messages"
       class="tayyib-scroll flex-1 min-h-0 p-3.5 sm:p-4 overflow-y-auto space-y-3 text-sm leading-relaxed"
-    >
-      <!-- أزرار أسئلة سريعة -->
-      <div class="flex flex-wrap gap-1.5">
-        <button type="button" data-quick="القواعد الذهبية" class="quick-q-btn text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition-colors">
-          📜 القواعد الذهبية
-        </button>
-        <button type="button" data-quick="أتغدى إيه؟" class="quick-q-btn text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition-colors">
-          🍽️ أكل إيه النهارده؟
-        </button>
-        <button type="button" data-quick="خطة 4 أسابيع" class="quick-q-btn text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition-colors">
-          📅 خطة أول 4 أسابيع
-        </button>
-        <button type="button" data-quick="شرب الماء" class="quick-q-btn text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 transition-colors">
-          💧 الماء والصيام
-        </button>
-      </div>
-    </div>
+    ></div>
 
-    <!-- شريط التنبيه الطبي الثابت -->
-    <div class="bg-amber-50 border-t border-amber-200 px-3.5 py-2 text-[11px] text-amber-950 leading-snug shrink-0">
-      ⚠️ <strong>تنبيه طبي:</strong> هذا الدليل للتوعية الغذائية فقط، ويُمنع إيقاف الإنسولين أو أي دواء مزمن دون استشارة طبيبك المختص.
+    <!-- شريط الاختصارات السريعة الثابت (سطر واحد يتسحب يمين وشمال) -->
+    <div
+      id="tayyib-quick-bar"
+      aria-label="اختصارات طيّب السريعة"
+      class="bg-[#FAF8F3]/95 border-t border-stone-200/80 px-2.5 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0"
+    >
+      <button type="button" data-quick="ظبطلي النهاردة" data-i18n="q_plan" data-i18n-quick="q_plan_val" class="quick-q-btn shrink-0 whitespace-nowrap text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-900 text-amber-100 border border-emerald-900 hover:bg-emerald-800 transition-colors cursor-pointer">
+        🌞 ظبطلي النهاردة
+      </button>
+      <button type="button" data-quick="جدول يوم صيام" data-i18n="q_fast" data-i18n-quick="q_fast_val" class="quick-q-btn shrink-0 whitespace-nowrap text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-50 transition-colors cursor-pointer">
+        🌙 يوم صيام
+      </button>
+      <button type="button" data-quick="خريطة البدائل" data-i18n="q_sub" data-i18n-quick="q_sub_val" class="quick-q-btn shrink-0 whitespace-nowrap text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-50 transition-colors cursor-pointer">
+        🔄 البدائل
+      </button>
+      <button type="button" data-quick="القواعد الذهبية" data-i18n="q_rules" data-i18n-quick="q_rules_val" class="quick-q-btn shrink-0 whitespace-nowrap text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-50 transition-colors cursor-pointer">
+        📜 القواعد
+      </button>
+      <button type="button" data-quick="خطة 4 أسابيع" data-i18n="q_weeks" data-i18n-quick="q_weeks_val" class="quick-q-btn shrink-0 whitespace-nowrap text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-50 transition-colors cursor-pointer">
+        📅 4 أسابيع
+      </button>
+      <button type="button" data-quick="أكلات اقتصادية" data-i18n="q_budget" data-i18n-quick="q_budget_val" class="quick-q-btn shrink-0 whitespace-nowrap text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-50 transition-colors cursor-pointer">
+        💡 اقتصادي
+      </button>
+      <button type="button" data-quick="أتغدى إيه؟" data-i18n="q_lunch" data-i18n-quick="q_lunch_val" class="quick-q-btn shrink-0 whitespace-nowrap text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-emerald-900 border border-emerald-200 hover:bg-emerald-50 transition-colors cursor-pointer">
+        🍽️ أتغدى إيه؟
+      </button>
     </div>
 
     <!-- خانة الكتابة والميكروفون والإرسال -->
-    <form id="taybat-chat-form" class="p-2.5 bg-white border-t border-stone-200 flex items-center gap-1.5 shrink-0">
+    <form id="taybat-chat-form" class="px-2.5 py-2 bg-white border-t border-stone-200/80 flex items-center gap-1.5 shrink-0">
       <input
         id="taybat-chat-input"
         type="text"
-        placeholder="اكتب اسم أكلة أو اللي صعب تبطله..."
+        data-i18n-placeholder="chat_placeholder"
+        placeholder="اكتب اسم أكلة أو اللي صعب تبطّله..."
         autocomplete="off"
-        class="flex-1 min-w-0 text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-700"
+        class="flex-1 min-w-0 text-sm bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-700"
       />
 
-      <!-- زرار التسجيل الصوتي -->
       <button
         id="taybat-mic-btn"
         type="button"
-        title="اسأل بصوتك"
+        title="اسأل بصوتك / Voice search"
         aria-label="اسأل بصوتك"
-        class="p-2.5 rounded-xl bg-stone-100 text-stone-700 hover:bg-emerald-100 hover:text-emerald-900 transition-colors shrink-0"
+        class="p-2 rounded-xl bg-stone-100 text-stone-700 hover:bg-emerald-100 hover:text-emerald-900 transition-colors shrink-0 cursor-pointer"
       >
         <i data-lucide="mic" class="w-4 h-4"></i>
       </button>
 
-      <!-- زرار الإرسال -->
       <button
         type="submit"
         aria-label="إرسال"
-        class="p-2.5 rounded-xl bg-emerald-900 text-white hover:bg-emerald-800 transition-colors shrink-0"
+        class="p-2 rounded-xl bg-emerald-900 text-white hover:bg-emerald-800 transition-colors shrink-0 cursor-pointer"
       >
         <i data-lucide="send" class="w-4 h-4"></i>
       </button>
     </form>
+
+    <!-- تنبيه طبي هادئ ورفيع سطر واحد تحت خانة الكتابة -->
+    <div class="bg-amber-50/75 border-t border-amber-200/60 px-3 py-1 text-[10px] text-amber-950/90 text-center leading-tight shrink-0 flex items-center justify-center gap-1 flex-wrap">
+      <span data-i18n="chat_disc_text">⚠️ للتوعية فقط — يُمنع إيقاف أي دواء بدون طبيب ·</span>
+      <button type="button" data-quick="تنبيه طبي" data-i18n="chat_disc_btn" data-i18n-quick="chat_disc_query" class="underline font-extrabold text-emerald-900 hover:text-emerald-700 cursor-pointer">
+        التفاصيل
+      </button>
+    </div>
   </div>
 
   <!-- 3. كود شخصية طيّب + الصوت + قاعدة المعرفة -->
-  <script src="tayyib-kb.js?v=4" defer></script>
-  <script src="tayyib-bot.js?v=4" defer></script>
+  <script src="tayyib-kb.js?v=9" defer></script>
+  <script src="tayyib-bot.js?v=9" defer></script>
 
 </body>
 </html>
